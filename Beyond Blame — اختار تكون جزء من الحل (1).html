@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Blame — اختار تكون جزء من الحل | آمنة</title>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#682D43',
+              light: '#934B63',
+              dark: '#4D1F30'
+            },
+            secondary: {
+              DEFAULT: '#934B63',
+              light: '#B06A81'
+            },
+            accent: {
+              DEFAULT: '#D6A0AC',
+              soft: '#F2DFE4'
+            },
+            bgwarm: {
+              DEFAULT: '#F4EBE2',
+              light: '#FAF5F0',
+              dark: '#E6D6C7'
+            },
+            support: {
+              DEFAULT: '#456B68',
+              light: '#5C8E8A',
+              soft: '#E4EFEE'
+            },
+            ink: {
+              DEFAULT: '#303039'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #F4EBE2;
+      color: #303039;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    html.dark body {
+      background-color: #1F181D;
+      color: #F4EBE2;
+    }
+
+    /* Screen fade transition */
+    .screen-enter {
+      animation: fadeSlideIn 0.45s ease forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Noor Breathing & Idle Animation */
+    .noor-breathe {
+      transform-origin: center bottom;
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.018) translateY(-2px); }
+    }
+
+    .noor-head-sad {
+      transform-origin: 150px 135px;
+      animation: headSway 5.5s ease-in-out infinite;
+    }
+    @keyframes headSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(1.5px); }
+    }
+
+    .noor-blink {
+      transform-origin: 150px 108px;
+      animation: blink 4.8s infinite;
+    }
+    @keyframes blink {
+      0%, 92%, 96%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.1); }
+    }
+
+    .noor-tear {
+      animation: tearShimmer 3.6s ease-in-out infinite;
+    }
+    @keyframes tearShimmer {
+      0%, 100% { opacity: 0.25; transform: translateY(0); }
+      50% { opacity: 0.9; transform: translateY(2.5px); }
+    }
+
+    /* Ambient floating particles */
+    .particle {
+      animation: floatParticle 6s ease-in-out infinite;
+    }
+    .particle-delay-1 { animation-delay: 1.2s; }
+    .particle-delay-2 { animation-delay: 2.4s; }
+    .particle-delay-3 { animation-delay: 3.6s; }
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-10px) translateX(4px); }
+    }
+
+    /* Bridge Plank Animations */
+    .plank-group {
+      transform-origin: center;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .plank-fallen {
+      transform: translateY(75px) rotate(18deg) !important;
+      opacity: 0 !important;
+    }
+
+    @keyframes bridgeGlow {
+      0% { filter: drop-shadow(0 0 0px rgba(69, 107, 104, 0)); }
+      50% { filter: drop-shadow(0 0 10px rgba(69, 107, 104, 0.9)); }
+      100% { filter: drop-shadow(0 0 4px rgba(69, 107, 104, 0.4)); }
+    }
+    .plank-glow {
+      animation: bridgeGlow 1.3s ease-in-out;
+    }
+
+    .safe-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    #bridge-svg-inner {
+      transform-origin: center center;
+      transition: transform 0.9s ease;
+    }
+    .camera-pullback {
+      transform: scale(0.86) translateY(8px);
+    }
+
+    /* Buttons */
+    .btn-primary-amana {
+      background: linear-gradient(135deg, #682D43 0%, #934B63 100%);
+      box-shadow: 0 10px 25px -6px rgba(104, 45, 67, 0.45);
+      transition: all 0.25s ease;
+    }
+    .btn-primary-amana:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(104, 45, 67, 0.55);
+    }
+    .btn-primary-amana:active {
+      transform: translateY(0);
+    }
+
+    .btn-support-amana {
+      background: linear-gradient(135deg, #456B68 0%, #375754 100%);
+      box-shadow: 0 10px 25px -6px rgba(69, 107, 104, 0.42);
+      transition: all 0.25s ease;
+    }
+    .btn-support-amana:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(69, 107, 104, 0.55);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(104, 45, 67, 0.3);
+      border-radius: 999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(214, 160, 172, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D6A0AC]/40 selection:text-[#303039] dark:selection:text-white">
+
+  <!-- Top Minimal Brand Bar -->
+  <header id="global-header" class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between relative z-20">
+    <button onclick="showScreen('landing')" class="flex items-center gap-2.5 group focus:outline-none">
+      <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-md group-hover:bg-secondary transition">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4" stroke="#D6A0AC"/>
+        </svg>
+      </div>
+      <div class="text-right">
+        <div class="text-lg font-extrabold tracking-tight text-primary dark:text-accent leading-none">Beyond Blame</div>
+        <div class="text-xs font-semibold text-primary/75 dark:text-bgwarm/70 mt-0.5">لعبة تفاعلية من آمنة (AMANA)</div>
+      </div>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button onclick="openHowToPlay()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-primary dark:text-accent bg-white/80 dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 hover:bg-accent-soft transition">
+        <span>قواعد اللعبة</span>
+      </button>
+      <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="تبديل المظهر الليلي" class="p-2.5 rounded-xl bg-white/80 dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 text-primary dark:text-accent hover:bg-accent-soft dark:hover:bg-primary/40 transition shadow-sm">
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+
+    <!-- ==================== 1. LANDING SCREEN ==================== -->
+    <section id="screen-landing" class="screen-enter flex flex-col items-center justify-center text-center min-h-[calc(100vh-110px)] py-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 text-xs font-bold text-support dark:text-[#A3D2CE] shadow-sm mb-3">
+        <span class="w-2 h-2 rounded-full bg-support animate-pulse"></span>
+        <span>اختار تكون جزء من الحل — كل اختيار له أثر</span>
+      </div>
+
+      <!-- Animated SVG Character: NOOR (نور) -->
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto my-2 flex items-center justify-center">
+        <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-xl" role="img" aria-label="نور، فتاة تشعر بالقلق والحزن تنتظر الدعم">
+          <defs>
+            <radialGradient id="noorAura" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#D6A0AC" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#456B68" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#682D43" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#934B63" />
+              <stop offset="100%" stop-color="#682D43" />
+            </linearGradient>
+            <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#EBD1D7" />
+              <stop offset="100%" stop-color="#D6A0AC" />
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F6D5B8" />
+              <stop offset="100%" stop-color="#E8BC98" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="150" cy="165" r="115" fill="url(#noorAura)" />
+
+          <!-- Floating Ambient Particles -->
+          <circle class="particle" cx="68" cy="105" r="4" fill="#D6A0AC" opacity="0.65" />
+          <circle class="particle particle-delay-1" cx="235" cy="92" r="5" fill="#456B68" opacity="0.45" />
+          <circle class="particle particle-delay-2" cx="222" cy="195" r="3.5" fill="#934B63" opacity="0.5" />
+          <circle class="particle particle-delay-3" cx="76" cy="200" r="3" fill="#456B68" opacity="0.45" />
+          <circle class="particle particle-delay-1" cx="152" cy="48" r="2.8" fill="#682D43" opacity="0.45" />
+
+          <!-- Ground shadow -->
+          <ellipse cx="150" cy="256" rx="68" ry="11" fill="#303039" opacity="0.16" />
+
+          <!-- Wooden Bridge Planks hint beneath her -->
+          <g opacity="0.72">
+            <rect x="65" y="252" width="38" height="7" rx="3" fill="#456B68" />
+            <rect x="108" y="252" width="38" height="7" rx="3" fill="#375754" />
+            <rect x="151" y="252" width="38" height="7" rx="3" fill="#456B68" />
+            <rect x="194" y="252" width="38" height="7" rx="3" fill="#375754" />
+          </g>
+
+          <!-- Noor Sitting & Hugging Her Knees -->
+          <g class="noor-breathe">
+            <path d="M110 105 C106 72, 130 58, 150 58 C170 58, 194 72, 190 105 C195 140, 200 175, 192 200 L108 200 C100 175, 105 140, 110 105 Z" fill="url(#scarfGrad)" />
+            <path d="M108 165 C108 150, 125 142, 150 142 C175 142, 192 150, 192 165 L202 232 C202 242, 190 248, 150 248 C110 248, 98 242, 98 232 Z" fill="url(#sweaterGrad)" />
+            <path d="M100 220 C100 202, 118 192, 148 192 C178 192, 198 202, 198 220 L204 248 C195 253, 105 253, 96 248 Z" fill="#303039" />
+
+            <!-- Knees drawn up -->
+            <ellipse cx="122" cy="210" rx="22" ry="30" fill="#456B68" transform="rotate(-12 122 210)" />
+            <ellipse cx="178" cy="210" rx="22" ry="30" fill="#456B68" transform="rotate(12 178 210)" />
+
+            <!-- Arms hugging knees -->
+            <path d="M104 176 C95 198, 105 220, 146 218" stroke="#EBD1D7" stroke-width="18" stroke-linecap="round" fill="none" />
+            <path d="M196 176 C205 198, 195 220, 154 218" stroke="#D6A0AC" stroke-width="18" stroke-linecap="round" fill="none" />
+            <circle cx="144" cy="218" r="8.5" fill="url(#skinGrad)" />
+            <circle cx="156" cy="218" r="8.5" fill="#EBC2A0" />
+
+            <circle cx="150" cy="148" r="3.5" fill="#456B68" />
+
+            <!-- Head Group -->
+            <g class="noor-head-sad">
+              <rect x="140" y="128" width="20" height="20" rx="8" fill="#E3B38E" />
+              <path d="M113 108 C113 78, 128 66, 150 66 C172 66, 187 78, 187 108 C187 132, 174 148, 150 148 C126 148, 113 132, 113 108 Z" fill="url(#scarfGrad)" />
+              <path d="M122 108 C122 86, 134 76, 150 76 C166 76, 178 86, 178 108 C178 128, 166 139, 150 139 C134 139, 122 128, 122 108 Z" fill="url(#skinGrad)" />
+
+              <ellipse cx="133" cy="117" rx="6" ry="3.5" fill="#934B63" opacity="0.22" />
+              <ellipse cx="167" cy="117" rx="6" ry="3.5" fill="#934B63" opacity="0.22" />
+
+              <!-- Worried Eyebrows -->
+              <path d="M131 99 Q137 96 143 93" stroke="#303039" stroke-width="2.4" stroke-linecap="round" fill="none" />
+              <path d="M169 99 Q163 96 157 93" stroke="#303039" stroke-width="2.4" stroke-linecap="round" fill="none" />
+
+              <!-- Blinking Eyes -->
+              <g class="noor-blink">
+                <ellipse cx="137" cy="108" rx="4.2" ry="4.5" fill="#303039" />
+                <circle cx="138.2" cy="106.5" r="1.4" fill="#FFFFFF" opacity="0.9" />
+                <ellipse cx="163" cy="108" rx="4.2" ry="4.5" fill="#303039" />
+                <circle cx="164.2" cy="106.5" r="1.4" fill="#FFFFFF" opacity="0.9" />
+              </g>
+
+              <!-- Tear Shimmer -->
+              <path class="noor-tear" d="M133 113 Q131.5 117 133 119 Q134.5 117 133 113 Z" fill="#8BB7B4" />
+
+              <!-- Gentle Sad Mouth -->
+              <path d="M142 126 Q150 121 158 126" stroke="#8C5849" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              <path d="M119 88 Q150 68 181 88" stroke="#D6A0AC" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Main Required Prompt -->
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink dark:text-bgwarm max-w-2xl leading-snug mt-2 px-2">
+        تفتكر تقدر تساعدها وتكون مصدر أمانها ولا نغير طريقة تفكيرنا الأول؟
+      </h1>
+
+      <p class="text-sm sm:text-base text-ink/80 dark:text-bgwarm/75 max-w-xl mt-4 leading-relaxed px-2">
+        أمام <span class="font-bold text-primary dark:text-accent">نور</span> جسر يمثل الدعم المجتمعي. كل اختيار داعم يثبت الطريق نحو الأمان، وكل لوم أو تبرير يُسقط قطعة من الجسر.
+      </p>
+
+      <!-- Required Two Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-7 w-full max-w-md px-2">
+        <button onclick="showScreen('scenarios')" class="btn-primary-amana w-full sm:w-auto flex-1 px-7 py-3.5 rounded-2xl text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+          <span>يلا نبدأ</span>
+          <svg class="w-5 h-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <button onclick="openHowToPlay()" class="w-full sm:w-auto flex-1 px-7 py-3.5 rounded-2xl bg-white dark:bg-[#2A2027] text-primary dark:text-accent border-2 border-primary/20 dark:border-accent/30 font-extrabold text-base sm:text-lg hover:bg-accent-soft dark:hover:bg-primary/40 transition shadow-sm">
+          نفهم اللعبة أكتر
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SCENARIO LIBRARY SCREEN ==================== -->
+    <section id="screen-scenarios" class="hidden screen-enter py-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-primary dark:text-accent">مكتبة السيناريوهات (8 سيناريوهات · 40 سؤالًا)</h2>
+          <p class="text-sm sm:text-base text-ink/75 dark:text-bgwarm/75 mt-1">
+            جميع السيناريوهات متاحة للجميع. اختر أي موقف وابدأ رحلة بناء جسر الأمان لنور.
+          </p>
+        </div>
+        <button onclick="showScreen('landing')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 text-xs sm:text-sm font-bold text-primary dark:text-accent hover:bg-accent-soft transition">
+          ← العودة للرئيسية
+        </button>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="scenario-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. CORE GAMEPLAY SCREEN ==================== -->
+    <section id="screen-gameplay" class="hidden screen-enter py-3">
+      <!-- Gameplay Top HUD -->
+      <div class="bg-white/90 dark:bg-[#2A2027]/95 backdrop-blur border border-primary/15 dark:border-white/10 rounded-2xl p-3 sm:p-4 shadow-sm mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="openPauseModal()" class="p-2 rounded-xl bg-bgwarm dark:bg-white/10 text-primary dark:text-accent hover:bg-accent-soft transition" aria-label="إيقاف مؤقت">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+            <div>
+              <h3 id="hud-scenario-title" class="text-sm sm:text-base font-extrabold text-primary dark:text-accent leading-tight">الصورة المنتشرة</h3>
+              <p id="hud-question-counter" class="text-xs font-bold text-ink/65 dark:text-bgwarm/65">السؤال 1 من 5</p>
+            </div>
+          </div>
+
+          <!-- Consecutive Mistakes Counter (0 / 3) -->
+          <div class="flex items-center gap-2.5 bg-bgwarm dark:bg-white/5 px-3.5 py-2 rounded-xl border border-primary/15 dark:border-white/10">
+            <span class="text-xs font-bold text-ink/80 dark:text-bgwarm/80">الأخطاء المتتالية</span>
+            <div id="hud-mistake-dots" class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-ink/15 dark:bg-white/20"></span>
+              <span class="w-3 h-3 rounded-full bg-ink/15 dark:bg-white/20"></span>
+              <span class="w-3 h-3 rounded-full bg-ink/15 dark:bg-white/20"></span>
+            </div>
+            <span id="hud-mistake-text" class="text-xs font-extrabold text-primary dark:text-accent">0 / 3</span>
+          </div>
+        </div>
+
+        <!-- Subtle Progress Bar -->
+        <div class="w-full h-1.5 bg-bgwarm-dark/60 dark:bg-white/10 rounded-full mt-3 overflow-hidden">
+          <div id="hud-progress-bar" class="h-full bg-gradient-to-l from-support to-primary rounded-full transition-all duration-500" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Bridge & Noor Visual Stage -->
+      <div class="relative rounded-3xl overflow-hidden border border-primary/15 dark:border-white/10 shadow-md mb-5 bg-gradient-to-b from-[#FAF5F0] via-[#F4EBE2] to-[#E6D6C7] dark:from-[#2A2027] dark:via-[#221A20] dark:to-[#191317]">
+        <!-- Support Toast Banner -->
+        <div id="support-badge-toast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-support text-white text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span id="support-badge-text">التصديق والاستماع</span>
+        </div>
+
+        <svg id="bridge-svg" viewBox="0 0 820 250" class="w-full h-auto block select-none" role="img" aria-label="مشهد تفاعلي لنور أمام جسر الدعم المجتمعي">
+          <defs>
+            <radialGradient id="safeSpaceGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#456B68" stop-opacity="0.55" />
+              <stop offset="55%" stop-color="#D6A0AC" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#456B68" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="canyonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#303039" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#303039" stop-opacity="0.24" />
+            </linearGradient>
+          </defs>
+
+          <g id="bridge-svg-inner">
+            <!-- Distant Soft Hills -->
+            <path d="M0 190 Q180 120 390 175 T820 155 L820 250 L0 250 Z" fill="#934B63" opacity="0.09" />
+            <path d="M0 205 Q220 155 460 195 T820 180 L820 250 L0 250 Z" fill="#456B68" opacity="0.08" />
+
+            <!-- Canyon Depth -->
+            <rect x="150" y="185" width="520" height="65" fill="url(#canyonGrad)" />
+
+            <!-- Left Cliff -->
+            <path d="M0 165 L155 165 L145 250 L0 250 Z" fill="#682D43" opacity="0.9" />
+            <rect x="0" y="160" width="157" height="10" rx="4" fill="#934B63" />
+
+            <!-- Right Cliff (Safe Space) -->
+            <path d="M665 165 L820 165 L820 250 L675 250 Z" fill="#456B68" opacity="0.92" />
+            <rect x="663" y="160" width="157" height="10" rx="4" fill="#5C8E8A" />
+
+            <!-- Safe Space Glow Arch -->
+            <circle cx="745" cy="118" r="56" fill="url(#safeSpaceGrad)" class="safe-glow" />
+            <path d="M715 160 L715 112 C715 92, 775 92, 775 112 L775 160" stroke="#456B68" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M726 160 L726 116 C726 102, 764 102, 764 116 L764 160" fill="#D6A0AC" opacity="0.25" />
+            <text x="745" y="190" text-anchor="middle" fill="#F4EBE2" font-size="13" font-weight="800">مساحة آمنة</text>
+
+            <!-- Bridge Ropes -->
+            <path d="M150 156 Q410 176 670 156" stroke="#682D43" stroke-width="2.5" fill="none" opacity="0.45" />
+            <path d="M150 172 L670 172" stroke="#303039" stroke-width="2" fill="none" opacity="0.28" stroke-dasharray="6 4" />
+
+            <!-- 7 Wooden Bridge Planks -->
+            <g id="bridge-planks">
+              <g id="plank-0" class="plank-group">
+                <rect x="166" y="160" width="62" height="14" rx="4" fill="#934B63" stroke="#682D43" stroke-width="1.5" />
+                <text x="197" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">التصديق</text>
+              </g>
+              <g id="plank-1" class="plank-group">
+                <rect x="238" y="160" width="62" height="14" rx="4" fill="#7D3B52" stroke="#682D43" stroke-width="1.5" />
+                <text x="269" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">الخصوصية</text>
+              </g>
+              <g id="plank-2" class="plank-group">
+                <rect x="310" y="160" width="62" height="14" rx="4" fill="#934B63" stroke="#682D43" stroke-width="1.5" />
+                <text x="341" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">عدم الحكم</text>
+              </g>
+              <g id="plank-3" class="plank-group">
+                <rect x="382" y="160" width="62" height="14" rx="4" fill="#7D3B52" stroke="#682D43" stroke-width="1.5" />
+                <text x="413" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">تدخل آمن</text>
+              </g>
+              <g id="plank-4" class="plank-group">
+                <rect x="454" y="160" width="62" height="14" rx="4" fill="#934B63" stroke="#682D43" stroke-width="1.5" />
+                <text x="485" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">الحقوق</text>
+              </g>
+              <g id="plank-5" class="plank-group">
+                <rect x="526" y="160" width="62" height="14" rx="4" fill="#7D3B52" stroke="#682D43" stroke-width="1.5" />
+                <text x="557" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">المساندة</text>
+              </g>
+              <g id="plank-6" class="plank-group">
+                <rect x="598" y="160" width="62" height="14" rx="4" fill="#934B63" stroke="#682D43" stroke-width="1.5" />
+                <text x="629" y="192" text-anchor="middle" fill="#303039" font-size="9.5" font-weight="700" class="dark:fill-[#F4EBE2]">المسؤولية</text>
+              </g>
+            </g>
+
+            <!-- Noor Standing Character (never falls!) -->
+            <g id="stage-noor" transform="translate(88, 72)" style="transition: transform 0.7s ease;">
+              <ellipse cx="0" cy="89" rx="18" ry="4" fill="#303039" opacity="0.22" />
+              <path d="M-13 42 L13 42 L18 86 L-18 86 Z" fill="#456B68" />
+              <path d="M-12 36 Q0 30 12 36 L14 55 L-14 55 Z" fill="#D6A0AC" />
+              <circle cx="0" cy="20" r="15" fill="#682D43" />
+              <circle cx="0" cy="21" r="10.5" fill="#F2CAA7" />
+              <circle cx="-3.5" cy="20" r="1.4" fill="#303039" />
+              <circle cx="3.5" cy="20" r="1.4" fill="#303039" />
+              <path id="stage-noor-mouth" d="M-3.5 26 Q0 24.5 3.5 26" stroke="#7A493B" stroke-width="1.6" fill="none" stroke-linecap="round" />
+              <circle cx="0" cy="36" r="2" fill="#456B68" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Branching Context Note (if applicable) -->
+      <div id="branch-note-box" class="hidden mb-4 px-4 py-3 rounded-2xl bg-accent-soft/80 dark:bg-primary/30 border border-secondary/25 text-xs sm:text-sm font-semibold text-primary dark:text-accent">
+        <span class="font-extrabold">تتابع الموقف: </span>
+        <span id="branch-note-text"></span>
+      </div>
+
+      <!-- Question & Options Card -->
+      <div class="bg-white dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 rounded-3xl p-5 sm:p-7 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="question-pillar-badge" class="px-3 py-1 rounded-full bg-support-soft dark:bg-support/35 text-support dark:text-[#A3D2CE] text-xs font-bold">
+            التصديق والاستماع
+          </span>
+          <span class="text-xs font-bold text-ink/60 dark:text-bgwarm/60">
+            موقف لاتخاذ قرار
+          </span>
+        </div>
+
+        <h3 id="question-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-ink dark:text-bgwarm leading-relaxed mb-5">
+          ...
+        </h3>
+
+        <div id="options-container" class="flex flex-col gap-3">
+          <!-- Options populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GAME OVER SCREEN ==================== -->
+    <section id="screen-gameover" class="hidden screen-enter py-8 max-w-2xl mx-auto text-center">
+      <div class="bg-white dark:bg-[#2A2027] border border-primary/20 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-primary/10 dark:bg-primary/40 text-primary dark:text-accent flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v4M12 17h.01"></path>
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-primary dark:text-accent mb-2">الجسر غير مكتمل حالياً</h2>
+        <p class="text-sm sm:text-base text-ink/80 dark:text-bgwarm/80 leading-relaxed mb-5">
+          بعد 3 أخطاء متتالية، فقد الجسر استقراره وتوقفت هذه الجولة. <strong class="text-support dark:text-[#A3D2CE]">نور لم تسقط</strong> — لكن الطريق إلى الأمان يحتاج دعمًا وتفهمًا مجتمعيًا حقيقيًا.
+        </p>
+
+        <div class="p-4 rounded-2xl bg-bgwarm dark:bg-white/5 border border-primary/10 text-right text-xs sm:text-sm text-ink/85 dark:text-bgwarm/85 leading-relaxed mb-6">
+          <div class="font-extrabold text-primary dark:text-accent mb-1">رسالة تعليمية مهمة:</div>
+          الأخطاء في الفهم لا تعني النهاية؛ بل هي فرصة لمراجعة أفكارنا حول عدم لوم المتضررة، واحترام الخصوصية، وتقديم المساندة الآمنة.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="restartCurrentScenario()" class="btn-primary-amana px-7 py-3 rounded-2xl text-white font-extrabold text-sm sm:text-base">
+            إعادة المحاولة
+          </button>
+          <button onclick="showScreen('scenarios')" class="px-7 py-3 rounded-2xl bg-bgwarm dark:bg-white/10 text-primary dark:text-accent font-extrabold text-sm sm:text-base hover:bg-accent-soft transition">
+            اختيار سيناريو آخر
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VICTORY & RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden screen-enter py-8 max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-[#2A2027] border border-support/25 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-support-soft dark:bg-support/35 text-support dark:text-[#A3D2CE] flex items-center justify-center mb-4">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-support dark:text-[#A3D2CE]">رحلة مكتملة!</h2>
+        <p id="results-scenario-subtitle" class="text-sm sm:text-base text-ink/75 dark:text-bgwarm/75 mt-1 mb-5">
+          أنهيت سيناريو الصورة المنتشرة
+        </p>
+
+        <div class="inline-flex flex-col items-center justify-center px-8 py-4 rounded-2xl bg-bgwarm dark:bg-white/5 border border-primary/15 mb-6">
+          <span class="text-xs font-bold text-ink/65 dark:text-bgwarm/65">الاختيارات الداعمة</span>
+          <span id="results-score-text" class="text-3xl sm:text-4xl font-black text-primary dark:text-accent mt-1">5 / 5</span>
+        </div>
+
+        <div class="text-right space-y-4 mb-6">
+          <div class="p-4 rounded-2xl bg-support-soft/60 dark:bg-support/20 border border-support/20">
+            <h4 class="text-sm font-extrabold text-support dark:text-[#A3D2CE] mb-2">المفاهيم التي تعلمتها</h4>
+            <div id="results-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="results-review-box" class="hidden p-4 rounded-2xl bg-accent-soft/70 dark:bg-primary/25 border border-secondary/25">
+            <h4 class="text-sm font-extrabold text-primary dark:text-accent mb-1">نقطة تحتاج إلى مراجعة</h4>
+            <p id="results-review-text" class="text-xs sm:text-sm text-ink/85 dark:text-bgwarm/85 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-bgwarm dark:bg-white/5 border border-primary/10 text-right text-xs text-ink/75 dark:text-bgwarm/75 mb-6 leading-relaxed">
+          <div class="font-extrabold text-primary dark:text-accent mb-1">موارد الدعم والمساندة (آمنة):</div>
+          هذه اللعبة أداة توعوية وتفاعلية ولا تُعد بديلًا عن الدعم النفسي أو القانوني أو خدمات الحماية المتخصصة. في حال احتجتِ أو احتاجت صديقتكِ إلى مساعدة حقيقية، يُنصح بالتواصل مع شخص بالغ موثوق أو وحدة الدعم والحماية المختصة.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="showScreen('scenarios')" class="btn-support-amana px-7 py-3 rounded-2xl text-white font-extrabold text-sm sm:text-base">
+            تجربة سيناريو آخر
+          </button>
+          <button onclick="restartCurrentScenario()" class="px-7 py-3 rounded-2xl bg-bgwarm dark:bg-white/10 text-primary dark:text-accent font-extrabold text-sm sm:text-base hover:bg-accent-soft transition">
+            إعادة نفس السيناريو
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+  <div id="modal-howtoplay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#303039]/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#2A2027] border border-primary/20 dark:border-white/10 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-primary dark:text-accent">كيف تلعب Beyond Blame؟</h3>
+        <button onclick="closeHowToPlay()" class="p-2 rounded-xl bg-bgwarm dark:bg-white/10 text-primary dark:text-accent hover:bg-accent-soft transition" aria-label="إغلاق">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-ink/85 dark:text-bgwarm/85 leading-relaxed">
+        <p>
+          أنت لا تجيب على مجرد أسئلة، بل تساعد <strong class="text-primary dark:text-accent">نور</strong> في عبور جسر يمثل الدعم المجتمعي نحو مساحة آمنة.
+        </p>
+
+        <div class="p-4 rounded-2xl bg-bgwarm dark:bg-white/5 border border-primary/10 space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-support text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span><strong>إجابة داعمة:</strong> يثبت الجسر ويتوهج باللون الداعم، وتعود الأخطاء المتتالية إلى <strong>0</strong>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">!</span>
+            <span><strong>إجابة غير داعمة:</strong> تسقط قطعة من الجسر ويزيد عداد الأخطاء المتتالية بمقدار <strong>1</strong>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-secondary text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span><strong>3 أخطاء متتالية:</strong> تنتهي الجولة بعد قراءة تفسير الخطأ الثالث. <strong class="text-support dark:text-[#A3D2CE]">ونور لا تسقط أبدًا.</strong></span>
+          </div>
+        </div>
+
+        <p class="text-xs text-ink/65 dark:text-bgwarm/65">
+          كل السيناريوهات الـ 8 متاحة للجميع (شباب، فتيات، أهالي)؛ الهدف هو التعلم وبناء بيئة أكثر أمانًا للجميع.
+        </p>
+      </div>
+
+      <button onclick="closeHowToPlay(); showScreen('scenarios');" class="btn-primary-amana w-full mt-6 py-3.5 rounded-2xl text-white font-extrabold text-base">
+        فهمت، يلا نبدأ
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMMEDIATE FEEDBACK ==================== -->
+  <div id="modal-feedback" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#303039]/65 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#2A2027] border border-primary/20 dark:border-white/10 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span id="fb-status-badge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-support text-white">
+          اختيار داعم
+        </span>
+        <span id="fb-mistake-pill" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-accent-soft text-primary">
+          الخطأ 1 من 3
+        </span>
+      </div>
+
+      <h3 id="fb-heading" class="text-xl sm:text-2xl font-extrabold text-ink dark:text-bgwarm mb-3">
+        خطوة داعمة نحو الأمان!
+      </h3>
+
+      <div class="p-3.5 rounded-2xl bg-bgwarm dark:bg-white/5 border border-primary/10 mb-4">
+        <div class="text-xs font-bold text-ink/60 dark:text-bgwarm/60 mb-1">اختيارك:</div>
+        <div id="fb-chosen-text" class="text-sm font-bold text-ink dark:text-bgwarm"></div>
+      </div>
+
+      <div class="space-y-3 text-sm leading-relaxed">
+        <div>
+          <div id="fb-why-title" class="font-extrabold text-primary dark:text-accent mb-0.5">لماذا هذا الاختيار مناسب؟</div>
+          <p id="fb-explanation" class="text-ink/85 dark:text-bgwarm/85"></p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-accent-soft/50 dark:bg-primary/20 border border-secondary/20">
+          <div class="font-extrabold text-primary dark:text-accent mb-0.5">الأثر على نور</div>
+          <p id="fb-impact" class="text-ink/85 dark:text-bgwarm/85"></p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-support-soft/60 dark:bg-support/20 border border-support/20">
+          <div class="font-extrabold text-support dark:text-[#A3D2CE] mb-0.5">ما البديل الأفضل / الدرس المستفاد؟</div>
+          <p id="fb-alternative" class="text-ink/85 dark:text-bgwarm/85"></p>
+        </div>
+      </div>
+
+      <button id="fb-continue-btn" onclick="handleFeedbackContinue()" class="btn-primary-amana w-full mt-6 py-3.5 rounded-2xl text-white font-extrabold text-base">
+        متابعة
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAUSE ==================== -->
+  <div id="modal-pause" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#303039]/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#2A2027] border border-primary/20 dark:border-white/10 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <h3 class="text-xl font-extrabold text-primary dark:text-accent mb-2">الجولة متوقفة مؤقتًا</h3>
+      <p class="text-sm text-ink/75 dark:text-bgwarm/75 mb-5">تقدر تستكمل في أي وقت أو ترجع لاختيار سيناريو آخر.</p>
+      <div class="flex flex-col gap-2.5">
+        <button onclick="closePauseModal()" class="btn-support-amana py-3 rounded-2xl text-white font-extrabold">استكمال الجولة</button>
+        <button onclick="closePauseModal(); restartCurrentScenario();" class="py-3 rounded-2xl bg-bgwarm dark:bg-white/10 text-primary dark:text-accent font-bold">إعادة من البداية</button>
+        <button onclick="closePauseModal(); showScreen('scenarios');" class="py-3 rounded-2xl border border-primary/15 text-ink/80 dark:text-bgwarm/80 font-bold">مكتبة السيناريوهات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== GAME DATA (ALL 8 SCENARIOS — 40 QUESTIONS) ====================
+    const SCENARIOS = [
+      // 01 · الصورة المنتشرة
+      {
+        id: 'shared-photo',
+        number: '01',
+        title: 'الصورة المنتشرة',
+        subtitle: 'الخصوصية والتنمر الإلكتروني',
+        difficulty: 'سهل',
+        audience: 'الجميع · الشباب · الفتيات',
+        concepts: ['الخصوصية', 'رفض التنمر', 'عدم لوم الضحية', 'التدخل المسؤول'],
+        questions: [
+          {
+            pillar: 'الخصوصية والتصرف الأول',
+            text: 'وصلتك صورة خاصة لنور على جروب دفعتك مع تعليقات ساخرة، ماذا تفعل؟',
+            options: [
+              {
+                text: 'أطلب من ناشر الصورة حذفها فورًا وأرفض تداولها أو السخرية منها.',
+                isSupportive: true,
+                branchNote: 'رغم طلبك الحذف، أصر ناشر الصورة على تركها وقال إنه "مجرد هزار".',
+                explanation: 'رفض التداول وطلب الحذف يوقف انتشار الإساءة ويحمي خصوصية نور من أذى أكبر.',
+                impact: 'تشعر نور أن هناك من يرفض التعدي على خصوصيتها ولا يشارك في إيذائها.',
+                alternative: 'الحفاظ على الخصوصية مسؤولية جماعية، والتوقف عن المشاركة أول خطوة لإيقاف الضرر.'
+              },
+              {
+                text: 'أشارك الصورة مع صديق مقرب لأخذ رأيه في الموضوع.',
+                isSupportive: false,
+                branchNote: 'انتشرت الصورة بشكل أوسع خارج الجروب بعد إعادة مشاركتها.',
+                explanation: 'إعادة إرسال الصورة حتى لشخص واحد توسع دائرة الانتهاك وتفقدك السيطرة على انتشارها.',
+                impact: 'يزداد شعور نور بالخوف وفقدان الأمان لأن صورتها تتنقل بين أشخاص لا تعرفهم.',
+                alternative: 'لا تشارك أي محتوى يخص غيرك دون إذنه، حتى لو كان بنية الفضفضة أو أخذ الرأي.'
+              },
+              {
+                text: 'أتجاهل الرسالة وأخرج من الجروب بصمت.',
+                isSupportive: false,
+                branchNote: 'استمرت السخرية على الجروب وزاد الضغط النفسي على نور.',
+                explanation: 'رغم أن عدم المشاركة أفضل من النشر، إلا أن التجاهل الكامل يترك الإساءة مستمرة دون دعم للمتضررة.',
+                impact: 'قد تشعر نور بالوحدة وكأن الجميع يقبل ما يحدث لها.',
+                alternative: 'إن كان التدخل المباشر آمنًا، ارفض السلوك أو بلّغ عن المحتوى وأبلغ نور بدعمك.'
+              }
+            ]
+          },
+          {
+            pillar: 'عدم لوم الضحية',
+            text: 'أحد الأعضاء يقول: "هي اللي غلطانة عشان اتصورت ووثقت في الناس". ما ردك؟',
+            options: [
+              {
+                text: 'ممكن يكون عنده حق، لازم تكون حذرة أكتر.',
+                isSupportive: false,
+                explanation: 'هذا القول ينقل اللوم من منتهك الخصوصية إلى الضحية، ويبرر الفعل المؤذي.',
+                impact: 'تشعر نور بالذنب وتخاف من طلب المساعدة أو الحديث عمّا تعرضت له.',
+                alternative: 'الثقة في الآخرين ليست خطأ؛ الخطأ هو خيانة الثقة ونشر الصور دون إذن.'
+              },
+              {
+                text: 'نشر صورة شخص دون إذنه هو الخطأ والانتهاك، وليس تصرف نور.',
+                isSupportive: true,
+                explanation: 'تحديد المسؤولية بدقة يمنع تبرير الأذى ويُعيد الكفة لصالح العدالة.',
+                impact: 'يخف شعور نور بالخجل واللوم وتستعيد ثقتها في وجود أشخاص عاقلين حولها.',
+                alternative: 'المسؤولية تقع دائمًا على من ارتكب الإساءة أو ساهم في نشرها.'
+              },
+              {
+                text: 'مش عايز أدخل في جدال، هسكت وأكمل قراءة.',
+                isSupportive: false,
+                explanation: 'الصمت أمام لوم الضحية قد يسمح بترسخ الفكرة الخاطئة داخل المجموعة.',
+                impact: 'تظن نور أن الأغلبية توافق على لومها.',
+                alternative: 'كلمة هادئة وواضحة ترفض اللوم تحدث فرقًا كبيرًا في وعي المجموعة.'
+              }
+            ]
+          },
+          {
+            pillar: 'التدخل الآمن',
+            text: 'الصورة لا تزال موجودة على المنصة وبدأت التعليقات تزيد. ما الخطوة الأكثر أمانًا وفعالية؟',
+            options: [
+              {
+                text: 'أقوم بالإبلاغ (Report) عن المحتوى لدى إدارة المنصة أو الجروب وأحتفظ بدعمي لنور.',
+                isSupportive: true,
+                explanation: 'الإبلاغ الرسمي أداة فعالة وآمنة لحذف المحتوى المسيء دون الدخول في صدام خطر.',
+                impact: 'تدرك نور أن هناك خطوات عملية لحمايتها وإزالة الأذى.',
+                alternative: 'استخدم أدوات الإبلاغ والحماية الرقمية وتواصل مع جهة موثوقة عند الحاجة.'
+              },
+              {
+                text: 'أهدد ناشر الصورة بنشر أسراره إن لم يحذفها.',
+                isSupportive: false,
+                explanation: 'مقابلة الإساءة بإساءة أو تهديد تصعّد الصراع وقد تعرّض الجميع لمساءلة أو أذى أكبر.',
+                impact: 'يزداد توتر نور وتخاف أن يتفاقم الموضوع خارج السيطرة.',
+                alternative: 'الالتزام بالحلول القانونية والتقنية الآمنة يحمي نور ويحفظ سلامتك.'
+              },
+              {
+                text: 'أقول لنور تتعامل مع الموضوع وحدها حتى لا أقع في مشاكل.',
+                isSupportive: false,
+                explanation: 'التخلي عن المتضررة في وقت الأزمة يضاعف شعورها بالعجز والوحدة.',
+                impact: 'تشعر نور أن الدعم المجتمعي غير موجود وقت الحاجة الحقيقية.',
+                alternative: 'يمكنك دعمها بطرق آمنة مثل الإبلاغ أو إرشادها لشخص أو جهة متخصصة.'
+              }
+            ]
+          },
+          {
+            pillar: 'المساندة',
+            text: 'نور تشعر بالتوتر الشديد وتفكر في حذف حساباتها والانعزال. كيف تتواصل معها؟',
+            options: [
+              {
+                text: 'أرسل لها رسالة هادئة أؤكد فيها أنني بجانبها وأن ما حدث ليس ذنبها.',
+                isSupportive: true,
+                explanation: 'التأكيد على عدم اللوم والدعم الهادئ يقلل من حدة الضغط النفسي والانعزال.',
+                impact: 'تشعر نور ببعض الطمأنينة وبأنها ليست مضطرة لمواجهة الأزمة وحدها.',
+                alternative: 'الوجود الداعم والكلمات المطمئنة خطوة أساسية في مساندة المتضررين.'
+              },
+              {
+                text: 'أقول لها: "إنتي مكبرة الموضوع، الناس هتنسى بكرة".',
+                isSupportive: false,
+                explanation: 'التقليل من مشاعر المتضررة لا يحل المشكلة ويشعرها بأن ألمها غير مفهوم.',
+                impact: 'تشعر نور بالرفض وتقرر الصمت وعدم مشاركة مشاعرها مجددًا.',
+                alternative: 'احترم مشاعرها ولا تقلل من حجم الأذى الذي تشعر به.'
+              },
+              {
+                text: 'أبدأ في التحقيق معها لمعرفة كل تفاصيل من صوّرها ولماذا.',
+                isSupportive: false,
+                explanation: 'كثرة الأسئلة التفصيلية والتحقيق تزيد التوتر وتجعلها تشعر بالمحاسبة.',
+                impact: 'ترهق نور نفسيًا وتتراجع عن طلب المساعدة.',
+                alternative: 'ابدأ بالاطمئنان عليها ودعها تشارك ما ترتاح لقوله فقط.'
+              }
+            ]
+          },
+          {
+            pillar: 'معرفة الحقوق',
+            text: 'تسألك نور: "هل هناك خطوة تحميني لو استمر التهديد؟". ماذا تقترح؟',
+            options: [
+              {
+                text: 'أن تستسلم لطلبات الناشر حتى ينتهي الموضوع بهدوء.',
+                isSupportive: false,
+                explanation: 'الاستسلام للابتزاز أو التهديد لا ينهي الأذى، بل غالبًا ما يشجع على المزيد منه.',
+                impact: 'تظل نور في دائرة خوف وضغط مستمرين.',
+                alternative: 'توثيق الأدلة وطلب المساعدة من جهات الحماية أو أسرة موثوقة هو الطريق الصحيح.'
+              },
+              {
+                text: 'الاحتفاظ بالأدلة (Screenshots) والتواصل مع شخص بالغ موثوق أو جهة دعم متخصصة.',
+                isSupportive: true,
+                explanation: 'توثيق الأدلة والاستعانة بجهات متخصصة يحفظ حقها ويوفر حماية حقيقية.',
+                impact: 'تشعر نور بالقوة والأمل لأن هناك مسارًا واضحًا وآمنًا لحمايتها.',
+                alternative: 'معرفة الحقوق وطرق الإبلاغ الرسمية تحمي المتضررة وتوقف الانتهاك.'
+              },
+              {
+                text: 'تجاهل الموضوع تمامًا على أمل أن يتوقف من تلقاء نفسه.',
+                isSupportive: false,
+                explanation: 'التهديد المستمر يحتاج إجراءً واعيًا وليس انتظارًا سلبيًا.',
+                impact: 'تبقى نور قلقة ومهددة طوال الوقت.',
+                alternative: 'اطلب الدعم من جهة موثوقة أو خط مساعدة مختص عند وجود تهديد.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 02 · لما صديقتك تحكيلك
+      {
+        id: 'friend-confides',
+        number: '02',
+        title: 'لما صديقتك تحكيلك',
+        subtitle: 'الاستماع والدعم',
+        difficulty: 'سهل',
+        audience: 'الجميع · الفتيات · الشباب',
+        concepts: ['التصديق والاستماع', 'احترام الخصوصية', 'عدم إصدار الأحكام', 'المساندة'],
+        questions: [
+          {
+            pillar: 'التصديق والاستماع',
+            text: 'جاءتك نور وهي مترددة وقالت: "حصل معايا موقف صعب ومضايقني ومش عارفة أحكي لمين". كيف ترد؟',
+            options: [
+              {
+                text: 'أترك هاتفي، أنصت لها باهتمام وأقول: "أنا موجودة وبسمعك، خدي وقتك".',
+                isSupportive: true,
+                explanation: 'الإنصات الكامل يمنحها مساحة آمنة لتتحدث دون خوف أو ضغط.',
+                impact: 'تشعر نور بالاحتواء والثقة لبدء الحديث عمّا يقلقها.',
+                alternative: 'الاستماع بدون مقاطعة هو أهم هدية يمكنك تقديمها لشخص يمر بأزمة.'
+              },
+              {
+                text: 'أقاطعها وأقول: "أكيد إنتي السبب أو فهمتي غلط، احكي بسرعة".',
+                isSupportive: false,
+                explanation: 'المقاطعة وإصدار الأحكام المسبقة تغلق باب التواصل تمامًا.',
+                impact: 'تندم نور على محاولة الحديث وتقرر الكتمان.',
+                alternative: 'اصبر واستمع أولًا دون أن تقفز للاستنتاجات.'
+              },
+              {
+                text: 'أرد وأنا منشغل بالهاتف: "طيب تمام، قولي حصل إيه؟".',
+                isSupportive: false,
+                explanation: 'عدم الانتباه يوصل رسالة غير مباشرة بأن ما تمر به غير مهم.',
+                impact: 'تشعر نور بأنها عبء وتفقد الرغبة في الاستمرار.',
+                alternative: 'امنحها انتباهك الكامل عندما تطلب الدعم في موقف حساس.'
+              }
+            ]
+          },
+          {
+            pillar: 'عدم إصدار الأحكام',
+            text: 'بعد أن حكت لك، بدا عليها التوتر وسألتك: "تفتكري أنا اللي غلطانة؟". ماذا تقول؟',
+            options: [
+              {
+                text: '"لأ طبعًا، اللي حصلك مش ذنبك، ومش من حق أي حد يؤذيكي".',
+                isSupportive: true,
+                explanation: 'تأكيد عدم ذنبها يرفع عنها عبء اللوم الذاتي الذي يعانيه الكثير من المتضررين.',
+                impact: 'تشعر نور بالراحة وتقل حدة القلق والخجل لديها.',
+                alternative: 'ذكّرها دائمًا أن المسؤولية تقع على المعتدي وليس على المتضررة.'
+              },
+              {
+                text: '"بصراحة كان المفروض تاخدي بالك أكتر ومتثقيش بسهولة".',
+                isSupportive: false,
+                explanation: 'هذا الرد يكرس لوم الضحية ويزيد من إحساسها بالندم.',
+                impact: 'ينهار شعورها بالأمان معك وتبتعد عن طلب المساعدة لاحقًا.',
+                alternative: 'تجنب عبارات مثل "كان المفروض" في لحظات الألم والصدمة.'
+              },
+              {
+                text: '"مش عارف بصراحة، ممكن يكون الموضوع فيه خطأ من الطرفين".',
+                isSupportive: false,
+                explanation: 'المساواة بين الضحية ومن أذاها غير عادلة وتشوّش الحقيقة.',
+                impact: 'تشعر نور بالحيرة وعدم التصديق.',
+                alternative: 'كن واضحًا في رفض الأذى وعدم تبريره.'
+              }
+            ]
+          },
+          {
+            pillar: 'احترام الخصوصية',
+            text: 'أرادت نور أن تبقى القصة سرًا بينكما حاليًا. ماذا تفعل؟',
+            options: [
+              {
+                text: 'أحترم خصوصيتها ولا أشارك قصتها مع أصدقاء آخرين دون إذنها.',
+                isSupportive: true,
+                explanation: 'احترام الخصوصية يحمي ثقة نور ويمنحها السيطرة على قصتها.',
+                impact: 'تزداد ثقتها فيك وتعلم أنك مصدر أمان حقيقي.',
+                alternative: 'إذا كان هناك خطر مباشر على سلامتها، شجعها على إخبار شخص بالغ موثوق أو جهة حماية.'
+              },
+              {
+                text: 'أحكي القصة لأصدقائي المقربين من باب الفضفضة وأخذ النصيحة.',
+                isSupportive: false,
+                explanation: 'نقل أسرارها للآخرين يعد خرقًا للخصوصية وقد يعرضها لمزيد من الأذى.',
+                impact: 'تفقد نور ثقتها فيك وتشعر بالخيانة.',
+                alternative: 'لا تنشر تفاصيل موقف شخص آخر دون موافقته.'
+              },
+              {
+                text: 'أخبر أهلها فورًا دون التحدث معها أو التخطيط معها.',
+                isSupportive: false,
+                explanation: 'اتخاذ القرار بالنيابة عنها قد يربكها أو يعرضها لموقف صعب إن لم تكن مستعدة.',
+                impact: 'تشعر نور بفقدان السيطرة والخوف.',
+                alternative: 'ناقش معها الخطوات الآمنة وادعمها لتتخذ القرار المناسب بمساعدة مختص.'
+              }
+            ]
+          },
+          {
+            pillar: 'المساندة',
+            text: 'قالت نور: "أنا خايفة أروح الجامعة بكرة". كيف تدعمها؟',
+            options: [
+              {
+                text: 'أعرض أن أرافقها أو نخطط معًا لما يجعلها تشعر بأمان أكبر.',
+                isSupportive: true,
+                explanation: 'الدعم العملي يمنحها طمأنينة ملموسة ويخفف من رهبة الموقف.',
+                impact: 'تشعر نور بأنها غير وحيدة وأن لديها سندًا حقيقيًا.',
+                alternative: 'اسألها دائمًا: "إيه اللي ممكن يساعدك تحسي بأمان أكتر؟".'
+              },
+              {
+                text: 'أقول لها: "بلاش دلع، روحي وعادي مفيش حاجة".',
+                isSupportive: false,
+                explanation: 'الاستهانة بمشاعر الخوف تجعلها تشعر بعدم التفهم والوحدة.',
+                impact: 'يتضاعف توترها وقد تنعزل أكثر.',
+                alternative: 'اعترف بمشاعرها وساعدها على إيجاد خطوات صغيرة وآمنة.'
+              },
+              {
+                text: 'أطلب منها تترك الجامعة تمامًا وتجلس في البيت.',
+                isSupportive: false,
+                explanation: 'الانسحاب الكامل يعاقب الضحية بدلًا من معالجة مصدر الأذى.',
+                impact: 'تشعر نور بالعجز وفقدان حقها في حياتها الطبيعية.',
+                alternative: 'نساعدها على استعادة أمانها وحياتها، لا الانعزال.'
+              }
+            ]
+          },
+          {
+            pillar: 'معرفة الحقوق وطلب الدعم',
+            text: 'أدركت أن الموقف أكبر من قدرتك وحدك كصديق. ما التصرف الأفضل؟',
+            options: [
+              {
+                text: 'أشجعها بلطف على التواصل مع جهة دعم نفسي أو قانوني متخصصة وأعرض مرافقتها.',
+                isSupportive: true,
+                explanation: 'الاعتراف بحدود دورك كصديق وتوجيهها للمختصين هو أعلى درجات المسؤولية.',
+                impact: 'تدرك نور أن هناك حلولًا مهنية آمنة تساعدها على التعافي.',
+                alternative: 'الصديق الداعم يبني الجسر نحو الدعم المتخصص، ولا يحمل العبء وحده.'
+              },
+              {
+                text: 'أعدها بأنني سأحل المشكلة بالكامل وحدي دون إخبار أي مختص.',
+                isSupportive: false,
+                explanation: 'قد لا تملك الأدوات اللازمة للتعامل مع أزمة نفسية أو قانونية معقدة.',
+                impact: 'قد تتفاقم المشكلة مع مرور الوقت.',
+                alternative: 'الدعم الحقيقي يعني الاستعانة بمن لديهم الخبرة والأدوات.'
+              },
+              {
+                text: 'أبتعد عنها بالتدريج لأن الموضوع يسبب لي توترًا.',
+                isSupportive: false,
+                explanation: 'الانسحاب المفاجئ دون توجيه يتركها وحيدة في أصعب وقت.',
+                impact: 'تزداد مشاعر الهجران والعجز لدى نور.',
+                alternative: 'حافظ على حدودك الصحية مع ربطها بمصادر دعم موثوقة.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 03 · التحرش في مكان عام
+      {
+        id: 'public-harassment',
+        number: '03',
+        title: 'التحرش في مكان عام',
+        subtitle: 'التدخل الآمن',
+        difficulty: 'متوسط',
+        audience: 'الجميع · الشباب',
+        concepts: ['التدخل الآمن', 'تشتيت الانتباه', 'الاطمئنان على المتضررة', 'رفض تبرير التحرش'],
+        questions: [
+          {
+            pillar: 'تقييم الموقف والتدخل الآمن',
+            text: 'أثناء وجودك في وسيلة مواصلات عامة، لاحظت أن شخصًا يضايق نور لفظيًا ويزعجها. ما الخطوة الأكثر أمانًا؟',
+            options: [
+              {
+                text: 'أشتت انتباه الموقف بسؤال بسيط لنور أو أطلب من السائق أو أمن المحطة التدخل.',
+                isSupportive: true,
+                branchNote: 'استعنت بمساعدة المحيطين فتراجع الشخص عن تصرفه وابتعد قليلًا.',
+                explanation: 'التدخل غير التصادمي مثل التشتيت أو الاستعانة بمسؤول يحمي سلامتك وسلامة نور معًا.',
+                impact: 'تشعر نور بأن هناك من يلاحظ ما يحدث ولا يتركها وحدها.',
+                alternative: 'التدخل الآمن لا يعني دائمًا المواجهة العنيفة؛ سلامتك أولًا.'
+              },
+              {
+                text: 'أدخل في شجار جسدي مباشر معه وسط الزحام.',
+                isSupportive: false,
+                branchNote: 'تصاعد الشجار وتعرض الركاب للتوتر والخوف.',
+                explanation: 'التصعيد الجسدي قد يعرّضك ويعرّض نور والآخرين لخطر غير محسوب.',
+                impact: 'يزداد ذعر نور وتشعر بأن الموقف خرج عن السيطرة.',
+                alternative: 'استخدم أساليب التشتيت أو الاستعانة بالآخرين والمسؤولين قبل التصعيد.'
+              },
+              {
+                text: 'أخرج هاتفي وأصوّر نور وهي منزعجة لأنشر الموقف.',
+                isSupportive: false,
+                branchNote: 'زادت حدة توتر نور عندما شعرت بأنها تُصوَّر.',
+                explanation: 'تصوير المتضررة دون إذنها يضيف انتهاكًا جديدًا لخصوصيتها في لحظة ضعف.',
+                impact: 'تشعر نور بالإحراج الشديد وعدم الأمان المضاعف.',
+                alternative: 'ركّز على سلامتها وطلب المساعدة بدلًا من تصويرها.'
+              }
+            ]
+          },
+          {
+            pillar: 'تقديم المساندة الفورية',
+            text: 'بدا أن نور متوترة وتريد مغادرة المكان سريعًا. ماذا تقول لها؟',
+            options: [
+              {
+                text: '"تحبي تقعدي في مكان تاني أو أمشي معاكي لحد أقرب مكان آمن؟".',
+                isSupportive: true,
+                explanation: 'تقديم خيارات واضحة يحترم إرادتها ويساعدها على استعادة الإحساس بالأمان.',
+                impact: 'تشعر نور بالهدوء لأنها من يختار الخطوة التالية.',
+                alternative: 'اسأل المتضررة دائمًا عما تحتاجه بدلًا من فرض تصرف معين عليها.'
+              },
+              {
+                text: '"إنتي ليه سكتيله؟ كان لازم تزعقي فيه!".',
+                isSupportive: false,
+                explanation: 'ردود الفعل في مواقف الخطر تختلف من شخص لآخر، وقد يتجمد البعض من الصدمة.',
+                impact: 'تشعر نور باللوم والتقصير وكأنها السبب في استمرار المضايقة.',
+                alternative: 'لا تلم المتضررة على رد فعلها التلقائي في لحظة التوتر.'
+              },
+              {
+                text: '"خلاص بقى مفيش حاجة حصلت، انسي وكملي طريقك".',
+                isSupportive: false,
+                explanation: 'إنكار الموقف يقلل من أثره النفسي ويشعرها بعدم الفهم.',
+                impact: 'تبتعد نور وهي تشعر بأن ما حدث لم يهم أحدًا.',
+                alternative: 'الاعتراف بالموقف والاطمئنان عليها يخفف أثر الصدمة.'
+              }
+            ]
+          },
+          {
+            pillar: 'رفض التبريرات الاجتماعية',
+            text: 'بدأ أحد الركاب يقول: "ما تكبروهاش، يمكن قصده هزار أو عشان هي ماشية لوحدها". ما ردك؟',
+            options: [
+              {
+                text: 'أوضح بهدوء أن المضايقة ليست هزارًا، ومن حق أي شخص التحرك بأمان.',
+                isSupportive: true,
+                explanation: 'رفض التبرير يمنع انتشار ثقافة الصمت والتسامح مع التحرش.',
+                impact: 'ترى نور أن المجتمع يقف ضد السلوك المؤذي لا ضدها.',
+                alternative: 'التأكيد على الحق في الأمان يحمي الجميع في المساحات العامة.'
+              },
+              {
+                text: 'أوافق على كلامه لتهدئة الجو بسرعة.',
+                isSupportive: false,
+                explanation: 'الموافقة على تبرير الخطأ تعطي رسالة خاطئة للمعتدي وللآخرين.',
+                impact: 'تشعر نور بأن الجميع ضدها أو غير مكترثين.',
+                alternative: 'يمكنك الحفاظ على هدوء المكان دون تبرير الإساءة.'
+              },
+              {
+                text: 'أنصح نور بأن تتجنب الخروج وحدها مستقبلًا.',
+                isSupportive: false,
+                explanation: 'هذا الحل يقيد حرية الضحية بدلًا من التصدي للسلوك الخاطئ.',
+                impact: 'تقتنع نور تدريجيًا أن الأماكن العامة ليست من حقها.',
+                alternative: 'المسؤولية على من يضايق الناس، لا على من يمارس حياته الطبيعية.'
+              }
+            ]
+          },
+          {
+            pillar: 'الاستعانة بالمحيطين',
+            text: 'إذا كان الموقف يحدث في شارع أو مركز تجاري، من الأفضل إشراكه للمساعدة؟',
+            options: [
+              {
+                text: 'أفراد الأمن أو المسؤولين عن المكان أو مجموعة من المارة للمساندة الهادئة.',
+                isSupportive: true,
+                explanation: 'وجود طرف مسؤول أو أكثر يقلل من احتمالية استمرار المضايقة ويحفظ السلامة.',
+                impact: 'تشعر نور بالحماية وبأن هناك نظامًا يدعم سلامتها.',
+                alternative: 'استفد من وجود الآخرين والمسؤولين عند التدخل في مكان عام.'
+              },
+              {
+                text: 'مواجهة الموقف وحدك في مكان معزول دون إبلاغ أحد.',
+                isSupportive: false,
+                explanation: 'التصرف منفردًا في مكان معزول قد يزيد المخاطر على سلامتك وسلامة نور.',
+                impact: 'قد يتصاعد التوتر دون وجود من يطلب المساعدة.',
+                alternative: 'احرص دائمًا على أمانك أولًا واطلب الدعم من محيط آمن.'
+              },
+              {
+                text: 'مغادرة المكان وترك نور بمفردها مع الشخص المضايق.',
+                isSupportive: false,
+                explanation: 'ترك المتضررة وحدها يضاعف خطر تعرضها لأذى أكبر.',
+                impact: 'تشعر نور بخوف شديد وفقدان الثقة في من حولها.',
+                alternative: 'حتى لو لم تستطع المواجهة المباشرة، اطلب مساعدة من هم حولك.'
+              }
+            ]
+          },
+          {
+            pillar: 'ما بعد الموقف',
+            text: 'بعد أن أصبحت نور في مكان آمن، ما التصرف الأنسب؟',
+            options: [
+              {
+                text: 'أطمئن عليها بهدوء وأذكرها أن لها الحق في تقديم بلاغ رسمي لو رغبت في ذلك.',
+                isSupportive: true,
+                explanation: 'ترك قرار الإبلاغ لها مع إخبارها بحقها يحترم استقلاليتها ويوفر دعمًا واعيًا.',
+                impact: 'تشعر نور بالقوة وبأنها ليست وحيدة في التعامل مع ما حدث.',
+                alternative: 'دعمنا يستمر حتى بعد انتهاء لحظة الخطر المباشرة.'
+              },
+              {
+                text: 'أنشر القصة على السوشيال ميديا بذكر اسم نور وتفاصيل شكلها.',
+                isSupportive: false,
+                explanation: 'نشر هويتها وتفاصيلها قد يعرضها لتنمر إضافي أو انتهاك لخصوصيتها.',
+                impact: 'تفقد نور الأمان الرقمي أيضًا بعد الموقف في الشارع.',
+                alternative: 'خصوصية المتضررة خط أحمر في كل الأوقات.'
+              },
+              {
+                text: 'أصر على أن تنسى الموقف فورًا ولا تحكي عنه أبدًا.',
+                isSupportive: false,
+                explanation: 'الكبت القسري يؤخر التعافي النفسي بعد المواقف الصادمة.',
+                impact: 'تشعر نور بأن عليها إخفاء مشاعرها وعدم البوح بها.',
+                alternative: 'دعها تعبر عن مشاعرها بالطريقة والوقت الذي يناسبها.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 04 · الابتزاز الإلكتروني
+      {
+        id: 'cyber-blackmail',
+        number: '04',
+        title: 'الابتزاز الإلكتروني',
+        subtitle: 'الأمان الرقمي والحقوق',
+        difficulty: 'متوسط',
+        audience: 'الجميع · الفتيات · الشباب',
+        concepts: ['عدم الخضوع للابتزاز', 'توثيق الأدلة', 'الأمان الرقمي', 'المساندة القانونية'],
+        questions: [
+          {
+            pillar: 'التعامل الأول مع التهديد',
+            text: 'أخبرتك نور بقلق أن حسابًا مجهولًا يهددها برسائل وابتزاز إلكتروني ويطلب منها التجاوب معه. بماذا تنصحها أولًا؟',
+            options: [
+              {
+                text: 'ألا تخضع للتهديد، وألا تحذف الرسائل لأنها أدلة مهمة تساعد في حمايتها.',
+                isSupportive: true,
+                branchNote: 'تم الاحتفاظ بالرسائل دون حذف، وبدأت نور تهدأ قليلًا.',
+                explanation: 'المبتز يعتمد على الخوف والعزلة؛ الاحتفاظ بالأدلة وعدم الاستسلام يكسر سيطرته.',
+                impact: 'تشعر نور بأن هناك خطة واضحة ومنطقية بدلًا من الذعر.',
+                alternative: 'الاستجابة للابتزاز لا توقفه أبدًا؛ الحل في التوثيق وطلب الحماية.'
+              },
+              {
+                text: 'أن تستجيب لطلباته مرة واحدة فقط حتى يتركها في حالها.',
+                isSupportive: false,
+                branchNote: 'بعد التجاوب الأول، زادت تهديدات المبتز ومطالبه.',
+                explanation: 'الخضوع الأول يشجع المبتز على الاستمرار والمطالبة بأكثر في كل مرة.',
+                impact: 'تزداد دائرة الخوف والضغط النفسي على نور.',
+                alternative: 'أوقف التفاوض فورًا واطلب المساعدة من مختص أو جهة رسمية.'
+              },
+              {
+                text: 'أن تحذف حسابها وتغلق هاتفها دون الاحتفاظ بأي دليل.',
+                isSupportive: false,
+                branchNote: 'فُقدت الرسائل الأصلية وأصبح إثبات التهديد أصعب.',
+                explanation: 'حذف الحساب أو المحادثة قد يُضيع الأدلة المطلوبة عند تقديم بلاغ رسمي.',
+                impact: 'تشعر نور بالقلق لأن المبتز لا يزال قادرًا على التواصل بوسائل أخرى.',
+                alternative: 'خذ لقطات شاشة واحتفظ بروابط الحسابات قبل الحظر أو الإغلاق.'
+              }
+            ]
+          },
+          {
+            pillar: 'الدعم النفسي وعدم اللوم',
+            text: 'نور تبكي وتقول: "أنا السبب، ضيعت مستقبلي". ما ردك الأهم في هذه اللحظة؟',
+            options: [
+              {
+                text: '"مستقبلك ما ضاعش، الابتزاز جريمة يرتكبها المبتز، وإحنا هنمشي في طريق آمن سوا".',
+                isSupportive: true,
+                explanation: 'فصل الذنب عن الضحية وإعادة الأمل يمنعان الانهيار النفسي أو القرارات المتهورة.',
+                impact: 'تتنفس نور الصعداء وتشعر بأن هناك مخرجًا آمنًا.',
+                alternative: 'طمأنينة أن المشكلة قابلة للحل خطوة أساسية في مواجهة الابتزاز.'
+              },
+              {
+                text: '"فعلاً غلطة كبيرة ومش عارف إزاي هتتحل".',
+                isSupportive: false,
+                explanation: 'تضخيم الكارثة يرفع مستوى الذعر وقد يدفع الضحية للانعزال أو الخضوع.',
+                impact: 'تزداد حالة الخوف واليأس لدى نور.',
+                alternative: 'حافظ على هدوئك وساعدها على التفكير في خطوات عملية.'
+              },
+              {
+                text: '"ليه عملتي كده من الأساس؟ استحملي نتيجة غلطك".',
+                isSupportive: false,
+                explanation: 'التوبيخ في وقت الأزمة يعيق طلب المساعدة ويزيد الضرر النفسي.',
+                impact: 'تنقطع ثقة نور بك وتتوقف عن إخبارك بأي تطورات.',
+                alternative: 'الوقت الآن للحماية والدعم، وليس للوم أو العتاب.'
+              }
+            ]
+          },
+          {
+            pillar: 'الأمان الرقمي',
+            text: 'ما الخطوة التقنية السليمة لحماية حسابات نور الآن؟',
+            options: [
+              {
+                text: 'تغيير كلمات المرور وتفعيل التحقق بخطوتين (2FA) ومراجعة إعدادات الخصوصية.',
+                isSupportive: true,
+                explanation: 'تأمين الحسابات يمنع وصول المبتز لأي معلومات إضافية أو تواصل جديد.',
+                impact: 'تشعر نور بتحكم أكبر في مساحتها الرقمية وأمانها.',
+                alternative: 'استخدم كلمات مرور قوية وفريدة لكل حساب مع تفعيل الأمان الإضافي.'
+              },
+              {
+                text: 'إعطاء كلمة المرور لصديق غير متخصص ليرد على المبتز نيابة عنها.',
+                isSupportive: false,
+                explanation: 'مشاركة كلمات المرور قد تعرّض الحسابات لمزيد من الاختراق أو سوء الاستخدام.',
+                impact: 'تزداد المخاطر التقنية على خصوصية نور.',
+                alternative: 'احتفظ ببيانات دخولك لنفسك واستعن بدعم فني أو قانوني موثوق.'
+              },
+              {
+                text: 'تحميل روابط أو برامج مجهولة يرسلها المبتز بدعوى حذف المحتوى.',
+                isSupportive: false,
+                explanation: 'هذه الروابط غالبًا ما تكون وسيلة لاختراق الهاتف وسرقة بيانات أكثر.',
+                impact: 'يتوسع خطر الابتزاز ليشمل ملفات وحسابات أخرى.',
+                alternative: 'لا تفتح أي روابط من حسابات غير موثوقة أو مهددة.'
+              }
+            ]
+          },
+          {
+            pillar: 'الإبلاغ الرسمي',
+            text: 'تشعر نور بالخوف من إبلاغ جهة متخصصة أو شخص بالغ موثوق. كيف تشجعها؟',
+            options: [
+              {
+                text: 'أوضح لها أن جهات مكافحة الجرائم الإلكترونية تتعامل بسرية وتدعم المتضررين، وأعرض مرافقتها.',
+                isSupportive: true,
+                explanation: 'تصحيح المخاوف حول السرية والدعم يشجع الضحية على سلوك المسار القانوني الآمن.',
+                impact: 'تستعيد نور شجاعتها لاتخاذ خطوة تحميها فعليًا.',
+                alternative: 'المساندة في خطوة الإبلاغ تخفف كثيرًا من الرهبة والتردد.'
+              },
+              {
+                text: 'أقترح دفع مبلغ مالي للمبتز لإنهاء المشكلة بهدوء.',
+                isSupportive: false,
+                explanation: 'دفع المال لا يضمن الحذف، بل يثبت للمبتز أن التهديد ينجح.',
+                impact: 'تستنزف نور ماديًا ونفسيًا وتظل مهددة.',
+                alternative: 'القانون وخطوط المساعدة الرسمية هي الحل الآمن الوحيد.'
+              },
+              {
+                text: 'أتركها وحدها لتتصرف كيفما تشاء لأن الموضوع حساس.',
+                isSupportive: false,
+                explanation: 'تركها وحدها يعزز الشعور بالخوف والعزلة.',
+                impact: 'قد تستسلم نور للتهديد بسبب غياب السند.',
+                alternative: 'حتى لو كان الموضوع حساسًا، وجودك الداعم يصنع الفارق.'
+              }
+            ]
+          },
+          {
+            pillar: 'حماية السمعة والخصوصية',
+            text: 'بعد انتهاء الأزمة الأساسية، كيف تستمر في دعم نور نفسيًا واجتماعيًا؟',
+            options: [
+              {
+                text: 'أحافظ على سرية ما حدث وأتأكد من أنها تعرف وجود دعم نفسي إن احتاجت إليه.',
+                isSupportive: true,
+                explanation: 'حماية السرية بعد الأزمة وتوفير خيار الدعم النفسي يساعدان على التعافي الكامل.',
+                impact: 'تشعر نور بأنها في بيئة آمنة تحترم خصوصيتها وتدعم تعافيها.',
+                alternative: 'التعافي عملية مستمرة تحتاج وقتًا وخصوصية وتعاطفًا.'
+              },
+              {
+                text: 'أذكّرها بالموقف كلما اختلفنا أو حدث نقاش.',
+                isSupportive: false,
+                explanation: 'استخدام الأزمة السابقة للضغط أو المعايرة يمثل أذى نفسيًا شديدًا.',
+                impact: 'تتجدد الصدمة وتفقد نور ثقتها في كل من حولها.',
+                alternative: 'ما تحكيه في لحظة ضعف يجب أن يبقى أمانة لا تُستخدم ضدها أبدًا.'
+              },
+              {
+                text: 'أخبر باقي الأصدقاء أنها "نجت من ابتزاز" ليتعلموا منها.',
+                isSupportive: false,
+                explanation: 'مشاركة قصتها دون إذنها يعد انتهاكًا لخصوصيتها حتى لو كان بنية التوعية.',
+                impact: 'تشعر نور بالحرج والانكشاف أمام الآخرين.',
+                alternative: 'توعية الآخرين تتم دون كشف أسماء أو قصص شخصية حقيقية.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 05 · رد فعل الأسرة
+      {
+        id: 'family-reaction',
+        number: '05',
+        title: 'رد فعل الأسرة',
+        subtitle: 'الاحتواء وعدم اللوم',
+        difficulty: 'متوسط',
+        audience: 'الجميع · الأهالي',
+        concepts: ['الاحتواء الأسري', 'الأمان قبل العتاب', 'الإفصاح دون خوف', 'التواصل الهادئ'],
+        questions: [
+          {
+            pillar: 'الاستقبال الأول في المنزل',
+            text: 'قررت نور أن تحكي لوالدتها/ولي أمرها عن موقف مضايقة تعرضت له وهي خائفة جدًا. ما رد الفعل الأكثر احتواءً؟',
+            options: [
+              {
+                text: '"شكرًا إنك حكيتيلي، أنا جنبك وأهم حاجة عندي دلوقتي إنك بخير وأمان".',
+                isSupportive: true,
+                branchNote: 'شعرت نور بارتياح واضح وبدأت تحكي الموقف بثقة أكبر.',
+                explanation: 'تأكيد الأمان والحب غير المشروط هو الأساس الذي يبني عليه البيت الآمن.',
+                impact: 'تدرك نور أن أسرتها ملجأ للحماية لا مصدرًا للعقاب.',
+                alternative: 'رد الفعل الأول للأسرة يحدد ما إذا كانت الفتاة ستلجأ إليهم مستقبلًا أم لا.'
+              },
+              {
+                text: '"إيه اللي جابلك الكلام ده؟ إنتي أكيد غلطتي!".',
+                isSupportive: false,
+                branchNote: 'صمتت نور فجأة وندمت على فتح الموضوع مع الأسرة.',
+                explanation: 'اللوم الفوري يحوّل البيت من مساحة أمان إلى مصدر ضغط إضافي.',
+                impact: 'تتعلم نور أن تخفي مشاكلها وتواجه الأخطار بمفردها.',
+                alternative: 'استمع أولًا واحتوِ المشاعر قبل أي نقاش.'
+              },
+              {
+                text: '"هاتي موبايلك ومفيش خروج من البيت تاني!".',
+                isSupportive: false,
+                branchNote: 'شعرت نور أنها هي من يُعاقب على خطأ لم ترتكبه.',
+                explanation: 'سحب الهاتف أو الحرمان من الخروج يعاقب المتضررة ويخفي المشكلة دون حلها.',
+                impact: 'يرتبط الإفصاح وطلب المساعدة لدى نور بالعقاب.',
+                alternative: 'حماية الفتاة لا تكون بعزلها، بل بدعمها وتأمينها.'
+              }
+            ]
+          },
+          {
+            pillar: 'إدارة الخوف من كلام الناس',
+            text: 'قال أحد أفراد الأسرة: "بلاش نكبر الموضوع عشان الفضيحة وكلام الناس". كيف نرد بوعي؟',
+            options: [
+              {
+                text: '"سلامة نور وكرامتها وصحتها النفسية أهم من أي كلام، والخطأ على من أذاها".',
+                isSupportive: true,
+                explanation: 'إعلاء قيمة الإنسان على الخوف من القيل والقال يحمي نور ويشجع على استرداد حقها.',
+                impact: 'تشعر نور بأن أسرتها تضعها أولوية وتدافع عنها.',
+                alternative: 'العار يلحق بمن يرتكب الأذى، وليس بمن يتعرض له.'
+              },
+              {
+                text: '"معاك حق، نقفل على الموضوع خالص ونمنعها تحكي لأي حد".',
+                isSupportive: false,
+                explanation: 'الكتمان بدافع الخوف من كلام الناس يترك الضرر النفسي يتراكم ويشجع المعتدي.',
+                impact: 'تشعر نور بأن "السمعة" أهم من سلامتها وشعورها بالأمان.',
+                alternative: 'التعامل الهادئ والمسؤول مع الجهات المختصة يحفظ الكرامة والحق معًا.'
+              },
+              {
+                text: '"نزوّجها بسرعة عشان نرتاح من المشكلة".',
+                isSupportive: false,
+                explanation: 'هذا التفكير يعاقب الضحية ويفاقم الأذى النفسي دون أي حل حقيقي.',
+                impact: 'تشعر نور بفقدان الأمل والقيمة داخل أسرتها.',
+                alternative: 'الدعم الأسري والقانوني هو الحل العادل لأي انتهاك.'
+              }
+            ]
+          },
+          {
+            pillar: 'عدم إشراك من لا يلزم',
+            text: 'كيف تحمي الأسرة خصوصية نور بعد أن أخبرتهم بما حدث؟',
+            options: [
+              {
+                text: 'يقتصر النقاش على الدائرة الضيقة الموثوقة والمختصين، دون نشر تفاصيلها بين الأقارب.',
+                isSupportive: true,
+                explanation: 'تحديد دائرة المعرفة يحفظ خصوصية نور ويمنع التعليقات الجارحة.',
+                impact: 'تطمئن نور إلى أن أسرتها تحترم مشاعرها وخصوصيتها.',
+                alternative: 'أخبرها دائمًا من سيعرف ولماذا، وخذ رأيها قدر الإمكان.'
+              },
+              {
+                text: 'مناقشة الموضوع في تجمع عائلي كبير لأخذ آراء الجميع.',
+                isSupportive: false,
+                explanation: 'التحدث أمام عدد كبير من الناس يفتح باب اللوم والإشاعات ويُشعر نور بالإحراج.',
+                impact: 'تفقد نور الثقة في قدرة أسرتها على حماية أسرارها.',
+                alternative: 'الخصوصية شرط أساسي لنجاح الدعم الأسري.'
+              },
+              {
+                text: 'تجاهل مشاعر نور والتصرف وكأن شيئًا لم يحدث دون أي خطوة حماية.',
+                isSupportive: false,
+                explanation: 'تجاهل الأزمة يترك المتضررة قلقة وغير مطمئنة.',
+                impact: 'يستمر الخوف والقلق لدى نور في صمت.',
+                alternative: 'اطمئن عليها بانتظام ووفر لها خطوات حماية واضحة.'
+              }
+            ]
+          },
+          {
+            pillar: 'التعامل مع الأخطاء اليومية',
+            text: 'لو لاحظت الأسرة أن نور أخطأت في تقدير ثقتها بشخص ما، كيف يكون التوجيه الصحيح؟',
+            options: [
+              {
+                text: 'نتفق على مهارات أمان للمستقبل بهدوء وبعد أن تهدأ، دون لومها على ما حدث.',
+                isSupportive: true,
+                explanation: 'التوجيه التربوي الهادي يبني الوعي والمهارات دون تدمير الثقة بالنفس.',
+                impact: 'تتعلم نور من التجربة وهي تشعر بدعم أسرتها وحبهم.',
+                alternative: 'افصل دائمًا بين رفض الأذى وبين بناء مهارات الحماية المستقبلية.'
+              },
+              {
+                text: 'ترديد عبارة "أنا قلتلك ميت مرة بس مبتسمعيش الكلام".',
+                isSupportive: false,
+                explanation: 'الشماتة أو التذكير المستمر بالخطأ يعمّق الإحساس بالذنب ولا يعلم مهارة جديدة.',
+                impact: 'تنغلق نور على نفسها وتتحاشى الحديث مع والديها.',
+                alternative: 'اللحظات الصعبة ليست وقت "إثبات وجهة النظر"، بل وقت الاحتواء.'
+              },
+              {
+                text: 'منعها تمامًا من تكوين صداقات أو التواصل مع العالم.',
+                isSupportive: false,
+                explanation: 'العزلة تضعف المهارات الاجتماعية ولا توفر حماية حقيقية على المدى البعيد.',
+                impact: 'تشعر نور بالوحدة والحرمان بسبب تصرف مؤذٍ من غيرها.',
+                alternative: 'نبني الوعي والحدود الصحية بدلًا من بناء الأسوار والعزلة.'
+              }
+            ]
+          },
+          {
+            pillar: 'الاستعانة بالدعم المهني',
+            text: 'بعد أسبوعين، لا تزال نور تعاني من قلق وصعوبة في النوم. ماذا تفعل الأسرة؟',
+            options: [
+              {
+                text: 'استشارة مختص نفسي موثوق لمساعدتها على تجاوز آثار الموقف بأمان.',
+                isSupportive: true,
+                explanation: 'الدعم النفسي المتخصص أداة علمية فعالة تساعد في التعافي من الصدمات.',
+                impact: 'تتلقى نور مساندة مهنية تحسن من نومها وثقتها وحياتها اليومية.',
+                alternative: 'طلب المساعدة النفسية علامة وعي واهتمام بالصحة وليس وصمة.'
+              },
+              {
+                text: 'القول لها: "إنتي بس ضعيفة وبتدلعي، استحملي".',
+                isSupportive: false,
+                explanation: 'الاستخفاف بأعراض القلق يؤخر التعافي وقد يؤدي لتفاقمها.',
+                impact: 'تضطر نور لإخفاء ألمها ومعاناتها النفسية.',
+                alternative: 'أعراض القلق بعد المواقف الصعبة طبيعية وتستحق الرعاية.'
+              },
+              {
+                text: 'تأنيبها على عدم نسيان الموضوع بسرعة.',
+                isSupportive: false,
+                explanation: 'لكل إنسان وتيرته الخاصة في التعافي ولا يمكن إجباره على النسيان.',
+                impact: 'تشعر نور بالذنب لمجرد أنها لا تزال متأثرة.',
+                alternative: 'الصبر والتعاطف هما المفتاح الحقيقي للتعافي.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 06 · موقفك وسط أصحابك
+      {
+        id: 'peer-group',
+        number: '06',
+        title: 'موقفك وسط أصحابك',
+        subtitle: 'المسؤولية ومواجهة السلوك المؤذي',
+        difficulty: 'متقدم',
+        audience: 'الجميع · الشباب',
+        concepts: ['تحمل المسؤولية', 'رفض تبرير الإساءة', 'التدخل الآمن', 'كسر صمت المجموعة'],
+        questions: [
+          {
+            pillar: 'تحمل المسؤولية',
+            text: 'أثناء جلستك مع أصحابك، بدأ أحدهم يروي قصة تحرش بفتاة ويضحك واصفًا الأمر بأنه "هزار". ما موقفك؟',
+            options: [
+              {
+                text: 'أوقفه بهدوء وحزم: "ده مش هزار، ده أذى ومش مقبول".',
+                isSupportive: true,
+                explanation: 'رفض تطبيع التحرش أو اعتباره مزاحًا يكسر صمت المجموعة ويغير الثقافة السائدة.',
+                impact: 'تساهم في خلق بيئة ترفض الإساءة ولا تحمي المعتدين بالضحك.',
+                alternative: 'موقفك الواضح يشجع الآخرين في المجموعة على رفض السلوك المؤذي.'
+              },
+              {
+                text: 'أضحك مجاملةً لهم حتى لا يصفوني بأنني "معقد".',
+                isSupportive: false,
+                explanation: 'المجاملة بالضحك تشجع المعتدي وتوحي له أن تصرفه مقبول اجتماعيًا.',
+                impact: 'يستمر السلوك المؤذي وتتضرر فتيات أخريات.',
+                alternative: 'ليس عليك أن تكون معقدًا؛ جملة بسيطة ترفض الهزار المؤذي تكفي.'
+              },
+              {
+                text: 'أطلب منه يحكي تفاصيل أكتر للمتعة والفضول.',
+                isSupportive: false,
+                explanation: 'الفضول وتشجيع الرواية يعزز الانتهاك ويضاعف الأذى.',
+                impact: 'يزداد شعور التباهي بالسلوك الخاطئ داخل المجموعة.',
+                alternative: 'اغلق الحديث المؤذي فورًا ولا تعطه مساحة أو انتباهًا.'
+              }
+            ]
+          },
+          {
+            pillar: 'رفض تبرير الإساءة',
+            text: 'قال أحد أصدقائك: "إنت مكبر الموضوع، هي اللي كانت ماشية لوحدها في وقت متأخر". كيف ترد؟',
+            options: [
+              {
+                text: 'وجودها بمفردها في أي وقت لا يبرر التحرش؛ المسؤولية على من ارتكب الفعل.',
+                isSupportive: true,
+                explanation: 'هذا الرد يفكك التبرير الشائع ويعيد المسؤولية لصاحب السلوك المؤذي.',
+                impact: 'يحمي نور وأي فتاة أخرى من ثقافة تبرير العنف.',
+                alternative: 'لا مكان أو وقت أو ملابس تبرر التعدي على الآخرين.'
+              },
+              {
+                text: 'يمكن فعلاً ده السبب، لازم الناس تاخد بالها.',
+                isSupportive: false,
+                explanation: 'الموافقة على التبرير تنقل اللوم إلى الضحية وتحمي المخطئ.',
+                impact: 'تستمر الفتيات في الشعور بالخوف والذنب.',
+                alternative: 'ارفض أي حجة تحاول تبرير الأذى أو التقليل منه.'
+              },
+              {
+                text: 'أغير الموضوع وأتحدث عن مباراة كرة قدم.',
+                isSupportive: false,
+                explanation: 'تغيير الموضوع دون رد يترك الفكرة الخاطئة مترسخة في أذهان المجموعة.',
+                impact: 'قد يظن الجميع أن تبرير التحرش مقبول.',
+                alternative: 'ضع حدًا واضحًا قبل الانتقال لأي حديث آخر.'
+              }
+            ]
+          },
+          {
+            pillar: 'كسر ضغط الأقران',
+            text: 'بدأ أصحابك يسخرون منك لأنك اعترضت ويقولون: "إنت بقيت مثالي زيادة عن اللزوم". ما تصرفك؟',
+            options: [
+              {
+                text: 'أتمسك بموقفي بهدوء وأوضح أن احترام الآخرين أمر أساسي وليس مبالغة.',
+                isSupportive: true,
+                explanation: 'الثبات على المبدأ رغم ضغط الأقران هو جوهر القيادة الإيجابية والمسؤولية.',
+                impact: 'يفتح بابًا للآخرين داخل المجموعة للتفكير ومراجعة تصرفاتهم.',
+                alternative: 'الوقوف ضد الأذى علامة وعي وقوة حقيقية.'
+              },
+              {
+                text: 'أتراجع وأقول: "كنت بهزر معاكم، مش قصدي".',
+                isSupportive: false,
+                explanation: 'التراجع يضعف الرسالة ويعطي الضوء الأخضر لاستمرار السلوك المؤذي.',
+                impact: 'تفقد المجموعة فرصة حقيقية للتغيير الإيجابي.',
+                alternative: 'لست بحاجة للصراخ؛ فقط كن واضحًا وثابتًا على موقفك.'
+              },
+              {
+                text: 'أشتمهم وأدخل في شجار عنيف معهم.',
+                isSupportive: false,
+                explanation: 'العنف اللفظي أو الجسدي يصعّد الموقف ويصرف الانتباه عن الرسالة الأساسية.',
+                impact: 'يتحول النقاش إلى خصومة شخصية بدلًا من توعية.',
+                alternative: 'عبّر عن رفضك بحزم وهدوء أو غادر الجلسة إذا تصاعد التوتر.'
+              }
+            ]
+          },
+          {
+            pillar: 'التصدي لانتهاك الخصوصية',
+            text: 'أخرج أحدهم هاتفه وقال: "شوفوا الفيديو ده لبنت اتصوّرت في الشارع من غير ما تحس". ماذا تفعل؟',
+            options: [
+              {
+                text: 'أرفض مشاهدة الفيديو وأطلب منه حذفه وعدم تصوير الناس دون إذنهم.',
+                isSupportive: true,
+                explanation: 'رفض المشاهدة يوقف التشجيع على انتهاك الخصوصية والتلصص.',
+                impact: 'يحمي كرامة الناس وخصوصيتهم في الأماكن العامة.',
+                alternative: 'التصوير دون إذن انتهاك صريح ومشاركته تزيد الضرر.'
+              },
+              {
+                text: 'أشاهده فقط دون أن أعلّق أو أشاركه.',
+                isSupportive: false,
+                explanation: 'المشاهدة تمنح المصوّر جمهورًا وتشجعه على تكرار الفعل.',
+                impact: 'يستمر انتهاك خصوصية الآخرين.',
+                alternative: 'لا تكن جمهورًا للمحتوى المؤذي.'
+              },
+              {
+                text: 'أطلب منه إرساله لي حتى أحذفه لاحقًا.',
+                isSupportive: false,
+                explanation: 'تداول الفيديو يوسع دائرة الانتهاك ولا يضمن حذفه.',
+                impact: 'يزداد خطر تسريب الفيديو وانتشاره.',
+                alternative: 'ارفض استلامه واطلب حذفه من الجهاز الأصلي.'
+              }
+            ]
+          },
+          {
+            pillar: 'الوعي المجتمعي المستدام',
+            text: 'بعد الموقف، راسلك صديق آخر من المجموعة وقال: "شكرًا إنك اتكلمت، أنا كنت مضايق ومش عارف أرد". كيف تتعامل؟',
+            options: [
+              {
+                text: 'أشكره على تواصله ونشجع بعضنا أن نظهر رفضنا للأذى معًا في المرات القادمة.',
+                isSupportive: true,
+                explanation: 'بناء تحالف إيجابي داخل المجموعة يضاعف الأثر ويكسر صمت الآخرين.',
+                impact: 'تتحول المجموعة تدريجيًا إلى بيئة أكثر أمانًا واحترامًا للجميع.',
+                alternative: 'صوتك الواحد غالبًا ما يمنح الشجاعة لأصوات أخرى كانت صامتة.'
+              },
+              {
+                text: 'ألومه لأنه لم يتكلم وقتها وأقول إن موقفه بلا فائدة.',
+                isSupportive: false,
+                explanation: 'اللوم يحبط من يحاول أن يبدأ خطوته الأولى نحو التغيير الإيجابي.',
+                impact: 'قد يفضل الصمت في المرات القادمة خوفًا من اللوم.',
+                alternative: 'احتوِ المبادرات الإيجابية وشجعها لتكبر مع الوقت.'
+              },
+              {
+                text: 'أقول له إنني لن أتدخل مجددًا لأن الأمر لا يعنيني.',
+                isSupportive: false,
+                explanation: 'التخلي عن المسؤولية يضعف التغيير الذي بدأته.',
+                impact: 'تعود ثقافة الصمت والقبول للأذى.',
+                alternative: 'دورنا المجتمعي مستمر في جعل بيئتنا أكثر أمانًا.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 07 · إشاعة في الجامعة
+      {
+        id: 'uni-rumor',
+        number: '07',
+        title: 'إشاعة في الجامعة',
+        subtitle: 'الشائعات والخصوصية',
+        difficulty: 'متوسط',
+        audience: 'الجميع · الشباب · الفتيات',
+        concepts: ['وقف الشائعات', 'عدم التشهير', 'التحقق والخصوصية', 'المساندة في البيئة التعليمية'],
+        questions: [
+          {
+            pillar: 'الخطوة الأولى أمام الإشاعة',
+            text: 'انتشرت إشاعة غير صحيحة تمس سمعة نور على إحدى مجموعات الجامعة. ما أول تصرف لك؟',
+            options: [
+              {
+                text: 'أرفض ترديدها وأوضح أنها إشاعة غير موثوقة ولا يجوز تداولها.',
+                isSupportive: true,
+                branchNote: 'توقف بعض الطلاب عن الحديث بعد موقفك الواضح.',
+                explanation: 'إيقاف سلسلة النقل هو أسرع طريقة لمنع انتشار الشائعة وتقليل ضررها.',
+                impact: 'يقل شعور نور بالحصار وتدرك أن هناك من يدافع عن الحق.',
+                alternative: 'تذكّر دائمًا: نقل الإشاعة مشاركة في الأذى.'
+              },
+              {
+                text: 'أسأل عنها في جروبات أخرى لأتأكد إذا كانت حقيقية أم لا.',
+                isSupportive: false,
+                branchNote: 'وصلت الإشاعة إلى دفعات أخرى لم تكن تعرف بها من قبل.',
+                explanation: 'السؤال العلني ينشر الإشاعة لأشخاص لم يسمعوا بها أصلًا.',
+                impact: 'تتسع دائرة التشهير ويزداد التوتر لدى نور.',
+                alternative: 'تحقق بهدوء إن لزم، أو توقف عن تداول الحديث تمامًا.'
+              },
+              {
+                text: 'أشاركها مع أصدقائي قائلًا: "والله أعلم، بيقولوا...".',
+                isSupportive: false,
+                branchNote: 'أصبح الكلام يُتداول وكأنه حقيقة ثابتة.',
+                explanation: 'إضافة عبارة "بيقولوا" لا تعفيك من مسؤولية نشر الأذى.',
+                impact: 'تتضرر سمعة نور وحالتها النفسية داخل بيئتها الدراسية.',
+                alternative: 'لا تنقل كلامًا لا تملك عنه دليلًا ولا يخصك.'
+              }
+            ]
+          },
+          {
+            pillar: 'الاحتواء في الحرم الجامعي',
+            text: 'رأيت نور تجلس بمفردها في الكافتيريا بعد أن لاحظت نظرات الآخرين إليها. ماذا تفعل؟',
+            options: [
+              {
+                text: 'أجلس بجانبها بلطف وأحدثها بشكل طبيعي وأؤكد لها دعمي.',
+                isSupportive: true,
+                explanation: 'إظهار الدعم العلني والطبيعي يكسر العزلة ويُشعرها بأنها ليست منبوذة.',
+                impact: 'تستعيد نور جزءًا من ثقتها وارتياحها في الجامعة.',
+                alternative: 'مجرد الجلوس بجانب صديق في وقت صعب يرسل رسالة قوية للجميع.'
+              },
+              {
+                text: 'أتجنب الجلوس معها حتى لا يظن الطلاب أنني مثلها.',
+                isSupportive: false,
+                explanation: 'التخلي عن الصديقة بسبب إشاعة يمنح الإشاعة قوة ومصداقية.',
+                impact: 'تشعر نور بوحدة قاسية وانكسار مضاعف.',
+                alternative: 'الوقوف مع الحق يحتاج شجاعة وإنسانية.'
+              },
+              {
+                text: 'أواجهها أمام الجميع وأطلب منها توضيح الإشاعة بصوت عالٍ.',
+                isSupportive: false,
+                explanation: 'وضعها في موقف دفاعي علني يزيد إحراجها وتوترها.',
+                impact: 'تشعر نور بأن الجميع يحاكمها بلا ذنب.',
+                alternative: 'الخصوصية واللطف أهم من الفضول أو الدفاع العلني القسري.'
+              }
+            ]
+          },
+          {
+            pillar: 'مواجهة مصدر الإشاعة',
+            text: 'عرفت أن أحد الطلاب في الدفعة هو من بدأ الإشاعة بدافع الخلاف الشخصي. ما التصرف الأنسب؟',
+            options: [
+              {
+                text: 'إبلاغ إدارة الكلية أو وحدة الدعم/الشكاوى بشكل رسمي مع الحفاظ على خصوصية نور.',
+                isSupportive: true,
+                explanation: 'الإجراءات الرسمية توقف التشهير وتحمي حقوق نور داخل المؤسسة التعليمية.',
+                impact: 'تدرك نور أن هناك قوانين تحميها في بيئتها الجامعية.',
+                alternative: 'الالتزام بالمسار المؤسسي أفضل من الانتقام الشخصي.'
+              },
+              {
+                text: 'إطلاق إشاعة مضادة عنه للانتقام لنور.',
+                isSupportive: false,
+                explanation: 'الانتقام بنفس الأسلوب لا ينصف نور ويوقعك في نفس الخطأ الأخلاقي.',
+                impact: 'تتحول الجامعة إلى ساحة صراعات وإشاعات متبادلة.',
+                alternative: 'لا نحارب الظلم بظلم مشابه؛ نحاربه بالحق والإبلاغ الواعي.'
+              },
+              {
+                text: 'مصارحته وحدي بأسلوب تهديد ووعيد.',
+                isSupportive: false,
+                explanation: 'التهديد قد يصعّد المشكلة إلى شجار ويُضعف موقفك القانوني.',
+                impact: 'تقلق نور من تطور الخلاف لما هو أسوأ.',
+                alternative: 'حافظ على هدوئك واستخدم القنوات الرسمية المتاحة.'
+              }
+            ]
+          },
+          {
+            pillar: 'التعامل مع المجموعات الرقمية',
+            text: 'أدمن الجروب سمح بترك منشور يتضمن تلميحات مسيئة ضد نور. ماذا تقترح؟',
+            options: [
+              {
+                text: 'التواصل مع الأدمن بهدوء لطلب حذف المنشور والتأكيد على قواعد احترام الخصوصية.',
+                isSupportive: true,
+                explanation: 'تذكير إدارة المجموعة بمسؤوليتها يحد من التنمر الرقمي المنظم.',
+                impact: 'يُزال المنشور وتقل التعليقات المؤذية ضد نور.',
+                alternative: 'إدارة المجموعات مسؤولة عن منع التشهير والتنمر.'
+              },
+              {
+                text: 'الدخول في التعليقات لسبّ كل من تفاعل مع المنشور.',
+                isSupportive: false,
+                explanation: 'التعليقات الغاضبة ترفع تفاعل المنشور وتزيد من انتشاره.',
+                impact: 'يستمر المنشور في الظهور لعدد أكبر من الطلاب.',
+                alternative: 'لا تغذِّ الجدل؛ اطلب الحذف أو قم بالإبلاغ الرسمي.'
+              },
+              {
+                text: 'ترك المنشور لأن "حرية التعبير" تسمح للناس بكتابة أي شيء.',
+                isSupportive: false,
+                explanation: 'التشهير وانتهاك خصوصية الآخرين ليس حرية تعبير، بل إيذاء صريح.',
+                impact: 'تترسخ ثقافة التنمر دون أي رادع.',
+                alternative: 'حرية التعبير تنتهي عندما يبدأ الضرر بحقوق وكرامة الآخرين.'
+              }
+            ]
+          },
+          {
+            pillar: 'دروس بيئة التعلم الآمنة',
+            text: 'في نهاية الموقف، ما أهم رسالة نخرج بها لمجتمع الجامعة؟',
+            options: [
+              {
+                text: 'التوقف عن تداول الشائعات، واحترام خصوصية الجميع، ومساندة المتضرر دون لوم.',
+                isSupportive: true,
+                explanation: 'هذه القيم الثلاث تصنع بيئة جامعية صحية وآمنة لجميع الطلاب.',
+                impact: 'تشعر نور والآخرون بأنهم في مكان يحترمهم ويحميهم.',
+                alternative: 'كل طالب مسؤول عن جعل الجامعة مساحة آمنة للتعلم والنمو.'
+              },
+              {
+                text: 'أن من تنتشر عنه إشاعة هو المخطئ لأنه لفت الأنظار.',
+                isSupportive: false,
+                explanation: 'هذا المفهوم يبرر التنمر ويُعفي من ينشر الشائعات من المسؤولية.',
+                impact: 'يعيش الطلاب في خوف دائم من الأحكام المسبقة.',
+                alternative: 'نواجه الشائعة ومن أطلقها، لا من تضرر منها.'
+              },
+              {
+                text: 'الابتعاد عن أي شخص يتعرض لمشكلة حتى لا تتضرر سمعتنا.',
+                isSupportive: false,
+                explanation: 'العزلة تضعف التضامن الإنساني وتجعل كل طالب عرضة للوحدة وقت الأزمة.',
+                impact: 'تختفي روح التعاون والدعم بين الزملاء.',
+                alternative: 'التضامن الواعي هو ما يحمي المجتمع كله.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // 08 · ليه اتأخرتي في الكلام؟
+      {
+        id: 'why-late',
+        number: '08',
+        title: 'ليه اتأخرتي في الكلام؟',
+        subtitle: 'فهم الإفصاح وطلب المساعدة',
+        difficulty: 'متقدم',
+        audience: 'الجميع · الأهالي · الشباب',
+        concepts: ['فهم تأخر الإفصاح', 'عدم التشكيك', 'التعاطف والقبول', 'التوقيت المناسب للمتضررة'],
+        questions: [
+          {
+            pillar: 'فهم تأخر الإفصاح',
+            text: 'حكت نور أخيرًا عن موقف صعب مرّت به منذ فترة طويلة، فبدأ أحدهم يسألها بشك: "ليه سكتي كل ده؟". كيف ترد؟',
+            options: [
+              {
+                text: 'أوضح أن الصمت لفترة طويلة أمر طبيعي بسبب الخوف أو الصدمة أو عدم وجود مساحة آمنة.',
+                isSupportive: true,
+                branchNote: 'شعرت نور أخيرًا بأن هناك من يفهم سبب صمتها ولا يشكك بها.',
+                explanation: 'أغلب المتضررات يتأخرن في الكلام حتى يشعرن بالأمان أو يجدن من يصدقهن.',
+                impact: 'يخف ثقل السنوات أو الشهور الماضية وتطمئن نور أنها مسموعة.',
+                alternative: 'السؤال الأهم ليس "ليه اتأخرتي؟"، بل "إزاي نقدر ندعمك دلوقتي؟".'
+              },
+              {
+                text: 'أقول: "فعلاً غريب، اللي بيحصله حاجة بيتكلم وقتها علطول".',
+                isSupportive: false,
+                branchNote: 'شعرت نور بالتشكيك وأغلقت الحديث سريعًا.',
+                explanation: 'هذا التشكيك يتجاهل الآثار النفسية المعقدة للصدمة والخوف من اللوم.',
+                impact: 'تندم نور على شجاعتها في الكلام وتتراجع فورًا.',
+                alternative: 'احترم توقيت الإفصاح؛ الشجاعة في الكلام تأتي حين يظهر الأمان.'
+              },
+              {
+                text: 'أقول لها: "خلاص طالما فات وقت طويل يبقى الموضوع مالوش لازمة".',
+                isSupportive: false,
+                branchNote: 'شعرت نور بأن ألمها وحقها قد ضاعا للأبد.',
+                explanation: 'الأذى النفسي لا يزول بمجرد مرور الوقت، وطلب الدعم يستحق الاستماع في أي وقت.',
+                impact: 'تزداد مشاعر اليأس والعزلة لدى نور.',
+                alternative: 'مرور الوقت لا يقلل من أهمية الدعم أو حقها في التعافي.'
+              }
+            ]
+          },
+          {
+            pillar: 'تفكيك أسباب الصمت',
+            text: 'أي من الأسباب التالية غالبًا ما يمنع الفتاة من الإفصاح مبكرًا؟',
+            options: [
+              {
+                text: 'الخوف من اللوم، أو عدم التصديق، أو تهديد المعتدي، أو الخوف على مشاعر الأسرة.',
+                isSupportive: true,
+                explanation: 'فهم هذه العوائق يساعد المجتمع على إزالتها بدلًا من لوم المتضررة.',
+                impact: 'تدرك نور أن المجتمع واعٍ بالتحديات التي مرت بها.',
+                alternative: 'خلق بيئة خالية من اللوم هو ما يقلل وقت الصمت.'
+              },
+              {
+                text: 'لأنها كانت موافقة على ما حدث لها.',
+                isSupportive: false,
+                explanation: 'الصمت أو عدم القدرة على الكلام ليس موافقة أبدًا، بل قد يكون استجابة خوف أو صدمة.',
+                impact: 'يشكك هذا الفهم الخاطئ في رواية نور ويبرئ المعتدي.',
+                alternative: 'الفرق شاسع بين الرضا الحر وبين الصمت بدافع الخوف.'
+              },
+              {
+                text: 'لأنها تريد جذب الانتباه الآن فقط.',
+                isSupportive: false,
+                explanation: 'اتهام المتضررة بادعاء الأذى لجذب الانتباه إيذاء نفسي شديد.',
+                impact: 'يتضاعف الألم وتخاف نور من الحديث مع أي شخص آخر.',
+                alternative: 'ابدأ دائمًا بالتصديق والاستماع بتعاطف واحترام.'
+              }
+            ]
+          },
+          {
+            pillar: 'احترام وتيرة الحديث',
+            text: 'بدأت نور تحكي ثم توقفت وقالت: "مش قادرة أكمل تفاصيل أكتر دلوقتي". ماذا تفعل؟',
+            options: [
+              {
+                text: '"ولا يهمك خالص، خدي وقتك وبنكمل بس لما تكوني مرتاحة".',
+                isSupportive: true,
+                explanation: 'منحها حق التوقف يعيد لها السيطرة على قصتها ويمنع إرهاقها نفسيًا.',
+                impact: 'تشعر نور بالأمان الحقيقي والاحترام لحدودها.',
+                alternative: 'الإفصاح رحلة وليس استجوابًا؛ دعها تقود وتيرتها.'
+              },
+              {
+                text: 'أضغط عليها: "لا لازم تحكي كل التفاصيل دلوقتي عشان أعرف أحكم".',
+                isSupportive: false,
+                explanation: 'الضغط لسماع تفاصيل مؤلمة قد يعيد استثارة الصدمة النفسية.',
+                impact: 'ترهق نور وتندم على فتح الموضوع معك.',
+                alternative: 'أنت داعم ومستمع، ولست محققًا أو قاضيًا.'
+              },
+              {
+                text: 'أشكك في قصتها لأنها لم تذكر جميع التفاصيل فورًا.',
+                isSupportive: false,
+                explanation: 'في حالات الصدمة، قد تكون الذاكرة مجزأة وقد يصعب سرد كل شيء مرة واحدة.',
+                impact: 'تشعر نور بعدم التصديق وتفقد الثقة في الدعم.',
+                alternative: 'تذكّر أن الصعوبة في السرد قد تكون من علامات الأثر النفسي الصعب.'
+              }
+            ]
+          },
+          {
+            pillar: 'تقدير الشجاعة في الإفصاح',
+            text: 'ما الرسالة الأهم التي تحتاج نور لسماعها بعد أن أنهت حديثها؟',
+            options: [
+              {
+                text: '"أنا مصدقك وفخور بشجاعتك إنك اتكلمتي، وإحنا سوا في أي خطوة جاية".',
+                isSupportive: true,
+                explanation: 'التصديق وتقدير الشجاعة يرممان الثقة بالنفس ويفتحان باب التعافي.',
+                impact: 'تتحول لحظة الإفصاح من خوف وتردد إلى بداية حقيقية للأمان.',
+                alternative: 'كلمة "أنا مصدقك" قد تغير حياة شخص كان يحمل عبئه وحيدًا.'
+              },
+              {
+                text: '"لو كنتي حكيتي من بدري كان زماننا خلصنا".',
+                isSupportive: false,
+                explanation: 'لومها على الماضي لا يغير شيئًا، بل يثقلها بالذنب.',
+                impact: 'تعود نور للشعور بالتقصير والوحدة.',
+                alternative: 'ركّز على الحاضر والمستقبل: كيف ندعمها الآن؟'
+              },
+              {
+                text: '"خلينا ننسى الموضوع كأنه ما حصلش أبدًا".',
+                isSupportive: false,
+                explanation: 'إسكات الحديث بعد الإفصاح يبدد الشجاعة التي بذلتها نور.',
+                impact: 'تظن نور أن لا أحد مستعد لتحمل سماع قصتها.',
+                alternative: 'اعترف بما مرت به وساعدها على اختيار خطوات التعافي.'
+              }
+            ]
+          },
+          {
+            pillar: 'بناء مجتمع آمن للإفصاح',
+            text: 'بعد أن تعلمنا من قصة نور، كيف نجعل بيئتنا (البيت، الجامعة، الأصدقاء) مكانًا لا تضطر فيه الفتاة للصمت طويلًا؟',
+            options: [
+              {
+                text: 'بإظهار رفضنا الدائم للوم الضحية، والاستماع بتعاطف، وتوفير مسارات دعم واضحة وسرية.',
+                isSupportive: true,
+                explanation: 'عندما ترى الفتاة بيئة تحمي ولا تلوم، تتشجع على طلب المساعدة مبكرًا.',
+                impact: 'يُبنى جسر أمان حقيقي يحمي نور وغيرَها قبل أن تتفاقم الأضرار.',
+                alternative: 'كل واحد فينا قطعة خشبية في جسر الدعم المجتمعي.'
+              },
+              {
+                text: 'بتشديد الرقابة والعقوبات ومنع الحديث عن هذه الموضوعات.',
+                isSupportive: false,
+                explanation: 'المنع والرقابة القاسية تزيد من الخوف والصمت ولا توفر حماية حقيقية.',
+                impact: 'يستمر الصمت وتضيع فرص التدخل المبكر.',
+                alternative: 'الوعي والحوار المفتوح والآمن هما خط الدفاع الأول.'
+              },
+              {
+                text: 'بتحميل الفتاة وحدها مسؤولية التوعية وحماية نفسها دون دور للمجتمع.',
+                isSupportive: false,
+                explanation: 'الأمان مسؤولية جماعية، وليس عبئًا يُلقى على عاتق المتضررة وحدها.',
+                impact: 'يبقى المجتمع سلبيًا في مواجهة الأذى.',
+                alternative: 'معًا نبني طريق الأمان: Beyond Blame — اختار تكون جزء من الحل.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== GAME STATE ====================
+    let currentScenario = null;
+    let currentQuestionIndex = 0;
+    let consecutiveMistakes = 0;
+    let fallenPlanks = 0;
+    let supportiveCount = 0;
+    let gameStatus = 'idle'; // idle | playing | awaiting_feedback | lost | won
+    let hasMistakeToReview = false;
+    let pendingNextBranchNote = null;
+
+    // ==================== NAVIGATION & UI HELPERS ====================
+    function showScreen(screenId) {
+      const screens = ['landing', 'scenarios', 'gameplay', 'gameover', 'results'];
+      screens.forEach(id => {
+        const el = document.getElementById('screen-' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('screen-' + screenId);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('screen-enter');
+        void target.offsetWidth;
+        target.classList.add('screen-enter');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function openHowToPlay() {
+      document.getElementById('modal-howtoplay').classList.remove('hidden');
+    }
+    function closeHowToPlay() {
+      document.getElementById('modal-howtoplay').classList.add('hidden');
+    }
+    function openPauseModal() {
+      document.getElementById('modal-pause').classList.remove('hidden');
+    }
+    function closePauseModal() {
+      document.getElementById('modal-pause').classList.add('hidden');
+    }
+
+    // ==================== RENDER ALL 8 PLAYABLE SCENARIO CARDS ====================
+    function renderScenarioLibrary() {
+      const grid = document.getElementById('scenario-cards-grid');
+      if (!grid) return;
+
+      grid.innerHTML = SCENARIOS.map(sc => `
+        <div onclick="startScenario('${sc.id}')" class="cursor-pointer group bg-white dark:bg-[#2A2027] border border-primary/15 dark:border-white/10 rounded-3xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-support-soft dark:bg-support/35 text-support dark:text-[#A3D2CE] text-xs font-extrabold">${sc.number} · 5 أسئلة</span>
+              <span class="text-xs font-bold text-secondary dark:text-accent">${sc.difficulty}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-primary dark:text-accent group-hover:text-secondary transition">${sc.title}</h3>
+            <p class="text-sm text-ink/75 dark:text-bgwarm/75 mt-1">${sc.subtitle}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-primary/10 dark:border-white/10 flex items-center justify-between">
+            <span class="text-xs font-semibold text-ink/60 dark:text-bgwarm/60">${sc.audience}</span>
+            <span class="text-xs font-extrabold text-support dark:text-[#A3D2CE] group-hover:translate-x-[-4px] transition-transform">ابدأ ←</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CORE GAMEPLAY LOGIC ====================
+    function startScenario(scenarioId) {
+      const found = SCENARIOS.find(s => s.id === scenarioId);
+      if (!found) return;
+
+      currentScenario = found;
+      currentQuestionIndex = 0;
+      consecutiveMistakes = 0;
+      fallenPlanks = 0;
+      supportiveCount = 0;
+      hasMistakeToReview = false;
+      pendingNextBranchNote = null;
+      gameStatus = 'playing';
+
+      resetBridgeVisuals();
+      updateHUD();
+      renderCurrentQuestion();
+      showScreen('gameplay');
+    }
+
+    function restartCurrentScenario() {
+      if (currentScenario) startScenario(currentScenario.id);
+      else showScreen('scenarios');
+    }
+
+    function updateHUD() {
+      if (!currentScenario) return;
+      document.getElementById('hud-scenario-title').textContent = currentScenario.title;
+      document.getElementById('hud-question-counter').textContent =
+        `السؤال ${currentQuestionIndex + 1} من ${currentScenario.questions.length}`;
+
+      const progressPct = ((currentQuestionIndex + 1) / currentScenario.questions.length) * 100;
+      document.getElementById('hud-progress-bar').style.width = `${progressPct}%`;
+
+      document.getElementById('hud-mistake-text').textContent = `${consecutiveMistakes} / 3`;
+      const dots = document.getElementById('hud-mistake-dots').children;
+      for (let i = 0; i < 3; i++) {
+        if (i < consecutiveMistakes) {
+          dots[i].className = 'w-3 h-3 rounded-full bg-primary shadow-sm transition';
+        } else {
+          dots[i].className = 'w-3 h-3 rounded-full bg-ink/15 dark:bg-white/20 transition';
+        }
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = currentScenario.questions[currentQuestionIndex];
+      if (!q) return;
+
+      document.getElementById('question-pillar-badge').textContent = q.pillar;
+      document.getElementById('question-text').textContent = q.text;
+
+      const branchBox = document.getElementById('branch-note-box');
+      if (pendingNextBranchNote) {
+        document.getElementById('branch-note-text').textContent = pendingNextBranchNote;
+        branchBox.classList.remove('hidden');
+      } else {
+        branchBox.classList.add('hidden');
+      }
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = q.options.map((opt, idx) => `
+        <button
+          onclick="submitAnswer(${idx})"
+          class="text-right w-full p-4 rounded-2xl bg-bgwarm/70 dark:bg-white/5 hover:bg-accent-soft/70 dark:hover:bg-primary/35 border-2 border-primary/10 hover:border-secondary/40 text-ink dark:text-bgwarm font-bold text-sm sm:text-base transition-all flex items-start gap-3">
+          <span class="w-7 h-7 rounded-xl bg-white dark:bg-[#2A2027] border border-primary/15 text-primary dark:text-accent text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span class="leading-relaxed">${opt.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function submitAnswer(optionIndex) {
+      if (gameStatus !== 'playing') return;
+      gameStatus = 'awaiting_feedback';
+
+      const q = currentScenario.questions[currentQuestionIndex];
+      const option = q.options[optionIndex];
+      pendingNextBranchNote = option.branchNote || null;
+
+      if (option.isSupportive) {
+        consecutiveMistakes = 0;
+        supportiveCount++;
+        animateSupportiveBridge(q.pillar);
+      } else {
+        consecutiveMistakes++;
+        hasMistakeToReview = true;
+        dropBridgePlank();
+      }
+
+      updateHUD();
+      showFeedbackModal(option);
+    }
+
+    function showFeedbackModal(option) {
+      const badge = document.getElementById('fb-status-badge');
+      const mistakePill = document.getElementById('fb-mistake-pill');
+      const heading = document.getElementById('fb-heading');
+      const whyTitle = document.getElementById('fb-why-title');
+
+      if (option.isSupportive) {
+        badge.textContent = 'اختيار داعم';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-support text-white';
+        mistakePill.classList.add('hidden');
+        heading.textContent = 'خطوة داعمة نحو الأمان!';
+        whyTitle.textContent = 'لماذا هذا الاختيار مناسب؟';
+      } else {
+        badge.textContent = 'اختيار يحتاج مراجعة';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-primary text-white';
+        mistakePill.textContent = `الخطأ ${consecutiveMistakes} من 3`;
+        mistakePill.classList.remove('hidden');
+        heading.textContent = 'خلينا نفكر في الاختيار ده';
+        whyTitle.textContent = 'لماذا هذا الاختيار غير صحيح؟';
+      }
+
+      document.getElementById('fb-chosen-text').textContent = `«${option.text}»`;
+      document.getElementById('fb-explanation').textContent = option.explanation;
+      document.getElementById('fb-impact').textContent = option.impact;
+      document.getElementById('fb-alternative').textContent = option.alternative;
+
+      const btn = document.getElementById('fb-continue-btn');
+      if (consecutiveMistakes >= 3) {
+        btn.textContent = 'عرض نتيجة الجولة';
+      } else if (currentQuestionIndex + 1 >= currentScenario.questions.length) {
+        btn.textContent = 'عرض الملخص والنتيجة';
+      } else {
+        btn.textContent = 'متابعة للموقف التالي';
+      }
+
+      document.getElementById('modal-feedback').classList.remove('hidden');
+    }
+
+    function handleFeedbackContinue() {
+      document.getElementById('modal-feedback').classList.add('hidden');
+
+      if (consecutiveMistakes >= 3) {
+        gameStatus = 'lost';
+        const inner = document.getElementById('bridge-svg-inner');
+        if (inner) inner.classList.add('camera-pullback');
+        setTimeout(() => showScreen('gameover'), 450);
+        return;
+      }
+
+      if (currentQuestionIndex + 1 >= currentScenario.questions.length) {
+        gameStatus = 'won';
+        showResultsScreen();
+        return;
+      }
+
+      currentQuestionIndex++;
+      gameStatus = 'playing';
+      updateHUD();
+      renderCurrentQuestion();
+    }
+
+    function showResultsScreen() {
+      document.getElementById('results-scenario-subtitle').textContent = `أنهيت سيناريو ${currentScenario.title}`;
+      document.getElementById('results-score-text').textContent =
+        `${supportiveCount} / ${currentScenario.questions.length}`;
+
+      const list = document.getElementById('results-concepts-list');
+      list.innerHTML = currentScenario.concepts
+        .map(c => `<span class="px-3 py-1 rounded-full bg-white dark:bg-[#2A2027] text-support dark:text-[#A3D2CE] text-xs font-extrabold border border-support/20">${c}</span>`)
+        .join('');
+
+      const reviewBox = document.getElementById('results-review-box');
+      if (hasMistakeToReview) {
+        document.getElementById('results-review-text').textContent =
+          'جرّب مراجعة الفرق بين عدم المشاركة في الإساءة وبين التدخل الآمن لإيقافها وتقديم دعم واضح للمتضررة.';
+        reviewBox.classList.remove('hidden');
+      } else {
+        reviewBox.classList.add('hidden');
+      }
+
+      showScreen('results');
+    }
+
+    // ==================== BRIDGE ANIMATIONS ====================
+    function animateSupportiveBridge(pillarText) {
+      for (let i = 0; i < 7; i++) {
+        const plank = document.getElementById('plank-' + i);
+        if (plank && !plank.classList.contains('plank-fallen')) {
+          plank.classList.remove('plank-glow');
+          void plank.offsetWidth;
+          plank.classList.add('plank-glow');
+          const rect = plank.querySelector('rect');
+          if (rect) rect.setAttribute('fill', '#456B68');
+        }
+      }
+
+      const noor = document.getElementById('stage-noor');
+      const mouth = document.getElementById('stage-noor-mouth');
+      if (noor) {
+        const stepX = 88 + Math.min((currentQuestionIndex + 1) * 58, 290);
+        noor.setAttribute('transform', `translate(${stepX}, 72)`);
+      }
+      if (mouth) {
+        mouth.setAttribute('d', 'M-4 24.5 Q0 27.5 4 24.5');
+      }
+
+      const toast = document.getElementById('support-badge-toast');
+      document.getElementById('support-badge-text').textContent = pillarText;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function dropBridgePlank() {
+      const idx = 6 - fallenPlanks;
+      const plank = document.getElementById('plank-' + idx);
+      if (plank) {
+        plank.classList.add('plank-fallen');
+      }
+      fallenPlanks++;
+
+      const mouth = document.getElementById('stage-noor-mouth');
+      if (mouth) {
+        mouth.setAttribute('d', 'M-3.5 26 Q0 24 3.5 26');
+      }
+    }
+
+    function resetBridgeVisuals() {
+      const inner = document.getElementById('bridge-svg-inner');
+      if (inner) inner.classList.remove('camera-pullback');
+
+      for (let i = 0; i < 7; i++) {
+        const plank = document.getElementById('plank-' + i);
+        if (plank) {
+          plank.classList.remove('plank-fallen', 'plank-glow');
+          plank.style.opacity = '1';
+          plank.style.transform = '';
+          const rect = plank.querySelector('rect');
+          if (rect) rect.setAttribute('fill', i % 2 === 0 ? '#934B63' : '#7D3B52');
+        }
+      }
+
+      const noor = document.getElementById('stage-noor');
+      if (noor) noor.setAttribute('transform', 'translate(88, 72)');
+
+      const mouth = document.getElementById('stage-noor-mouth');
+      if (mouth) mouth.setAttribute('d', 'M-3.5 26 Q0 24.5 3.5 26');
+    }
+
+    // Initialize Library on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderScenarioLibrary();
+    });
+  </script>
+</body>
+</html>
